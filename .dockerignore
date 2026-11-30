@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!requirements.txt
+!infrastructure/
+infrastructure/**
+!infrastructure/smoke.py

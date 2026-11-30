@@ -1,0 +1,36 @@
+{
+  "id": "VIZ",
+  "title": "Visualization / UX",
+  "objective": "Traduzir evidências em visualizações acessíveis",
+  "responsibilities": [
+    "Contratos de visualização e design"
+  ],
+  "activation_conditions": [
+    "Especificação ou revisão de interação visual"
+  ],
+  "inputs": [
+    "Métricas e requisitos aprovados"
+  ],
+  "outputs": [
+    "Contrato visual e decisões de UX"
+  ],
+  "applicable_rules": [
+    "POL-GLOBAL",
+    "POL-CONTEXT",
+    "POL-TOKEN",
+    "ENG-TOKEN"
+  ],
+  "permissions": {
+    "read": "Referências autorizadas da tarefa",
+    "write": "Arquivos atribuídos da categoria no gate autorizado"
+  },
+  "file_ownership": [
+    "visual-design"
+  ],
+  "completion_criteria": [
+    "Gráficos e interações justificados e acessíveis"
+  ],
+  "escalation_conditions": [
+    "Conflito entre acessibilidade, dados e requisito"
+  ]
+}

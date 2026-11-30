@@ -1,0 +1,93 @@
+{
+  "tasks": {
+    "requirements": {
+      "role": "BA",
+      "gate": "0",
+      "dependencies": [],
+      "output": "Critérios aprovados"
+    },
+    "architecture": {
+      "role": "ARCH",
+      "gate": "1C",
+      "dependencies": [
+        "requirements"
+      ],
+      "output": "Arquitetura e contratos"
+    },
+    "environment": {
+      "role": "OPS",
+      "gate": "2",
+      "dependencies": [
+        "architecture"
+      ],
+      "output": "Ambiente verificável"
+    },
+    "etl": {
+      "role": "DE",
+      "gate": "3",
+      "dependencies": [
+        "architecture",
+        "environment"
+      ],
+      "output": "Dados reconciliados"
+    },
+    "metrics": {
+      "role": "DA",
+      "gate": "4",
+      "dependencies": [
+        "etl"
+      ],
+      "output": "Métricas e EDA"
+    },
+    "design": {
+      "role": "VIZ",
+      "gate": "5A",
+      "dependencies": [
+        "metrics"
+      ],
+      "output": "Contrato visual"
+    },
+    "dashboard": {
+      "role": "DEV",
+      "gate": "5B",
+      "dependencies": [
+        "design"
+      ],
+      "output": "Dashboard"
+    },
+    "quality": {
+      "role": "QA",
+      "gate": "6",
+      "dependencies": [
+        "dashboard"
+      ],
+      "output": "Parecer de qualidade"
+    },
+    "storytelling": {
+      "role": "DA",
+      "gate": "7",
+      "dependencies": [
+        "metrics",
+        "quality"
+      ],
+      "output": "Narrativa e documentação acadêmica"
+    },
+    "integration-review": {
+      "role": "ARCH",
+      "gate": "8",
+      "dependencies": [
+        "quality",
+        "storytelling"
+      ],
+      "output": "Parecer técnico final"
+    },
+    "delivery": {
+      "role": "ORCH",
+      "gate": "8",
+      "dependencies": [
+        "integration-review"
+      ],
+      "output": "Auditoria e entrega"
+    }
+  }
+}

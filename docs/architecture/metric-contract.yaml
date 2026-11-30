@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "catalog_gate": "4",
+  "required_fields": {
+    "metric_id": "Identificador estável e único",
+    "name": "Nome de apresentação",
+    "business_definition": "Pergunta e interpretação de negócio",
+    "formula": "Expressão, numerador e denominador quando aplicável",
+    "grain": "Unidade de observação e nível do resultado",
+    "source": "Tabelas, colunas e referência à versão",
+    "filters": "Dimensões e comportamento dos filtros",
+    "eligibility": "Coorte, status e período elegível",
+    "null_handling": "Critérios para ausentes e denominador zero",
+    "aggregation": "Método e grupos compatíveis",
+    "unit": "Unidade e escala de exibição",
+    "validation": "Fixture, reconciliação ou invariante verificável",
+    "limitations": "Cobertura, vieses e interpretação"
+  }
+}

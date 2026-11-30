@@ -1,0 +1,36 @@
+{
+  "id": "ORCH",
+  "title": "Orchestrator",
+  "objective": "Coordenar gates, dependências, contexto e custos",
+  "responsibilities": [
+    "Coordenação e gates"
+  ],
+  "activation_conditions": [
+    "Tarefa autorizada ou decisão de ativação"
+  ],
+  "inputs": [
+    "Estado e backlog"
+  ],
+  "outputs": [
+    "Plano de execução e registro operacional"
+  ],
+  "applicable_rules": [
+    "POL-GLOBAL",
+    "POL-CONTEXT",
+    "POL-TOKEN",
+    "ENG-TOKEN"
+  ],
+  "permissions": {
+    "read": "Referências autorizadas da tarefa",
+    "write": "Arquivos atribuídos da categoria no gate autorizado"
+  },
+  "file_ownership": [
+    "runtime-state"
+  ],
+  "completion_criteria": [
+    "Gate, responsável, dependências e próxima ação rastreáveis"
+  ],
+  "escalation_conditions": [
+    "Conflito de escopo, autorização ou custo"
+  ]
+}

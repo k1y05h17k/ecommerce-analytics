@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "token_catalog": "ENG-TOKEN.md",
+  "selection": "Selecione pelo gate e pela tarefa. O responsável implementa ou coordena o proprietário do arquivo. O validador indicado deve ser outra pessoa ou agente autorizado quando houver revisão crítica. BLOCKER impede aceite, HIGH exige revisão prioritária, MEDIUM exige tratamento proporcional e LOW orienta adoção.",
+  "rules": [
+    {
+      "id": "ENG-ARCH-001",
+      "obligation": "Manter módulos locais com dependências dirigidas e contratos explícitos.",
+      "applicability": {
+        "gates": [
+          "1C",
+          "8"
+        ],
+        "responsible": "ARCH",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Fronteiras respeitam a tabela, sem ciclos ou acoplamento a UI nas camadas de dados.",
+      "validation_method": "Ordenação topológica e inspeção de imports quando existirem.",
+      "expected_evidence": "Grafo documentado e parecer técnico.",
+      "severity": "BLOCKER",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-CODE-001",
+      "obligation": "Usar nomes de domínio, funções legíveis e tipagem nas fronteiras de dados.",
+      "applicability": {
+        "gates": [
+          "3",
+          "4",
+          "5B",
+          "6"
+        ],
+        "responsible": "DEV",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Entradas e retornos públicos identificáveis, com regra de negócio legível.",
+      "validation_method": "Revisão direcionada e teste de chamadas públicas.",
+      "expected_evidence": "Trechos revisados e teste do contrato.",
+      "severity": "MEDIUM",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-DESIGN-001",
+      "obligation": "Centralizar regras compartilhadas e justificar novas camadas ou abstrações.",
+      "applicability": {
+        "gates": [
+          "1C",
+          "6"
+        ],
+        "responsible": "ARCH",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Abstração tem uso concreto e reduz duplicação ou acoplamento.",
+      "validation_method": "Revisão qualitativa de dependências e responsabilidades.",
+      "expected_evidence": "Motivo da abstração e consumidores identificados.",
+      "severity": "MEDIUM",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-DATA-001",
+      "obligation": "Preservar Raw, inventariar arquivos e registrar SHA-256, origem, licença e dependências.",
+      "applicability": {
+        "gates": [
+          "3"
+        ],
+        "responsible": "DE",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "ETL lê Raw, saída tem manifesto e hashes de Raw permanecem iguais.",
+      "validation_method": "Comparar fingerprints e conferir manifesto.",
+      "expected_evidence": "Inventário e linhagem até Parquet.",
+      "severity": "BLOCKER",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-DATA-002",
+      "obligation": "Validar schemas explícitos, chaves, tipos, datas, nulos e integridade referencial.",
+      "applicability": {
+        "gates": [
+          "3"
+        ],
+        "responsible": "DE",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Conversões inválidas, registros órfãos, datas fora das regras e ausências têm tratamento e contagem verificáveis.",
+      "validation_method": "Fixtures com tipos inválidos, nulos, chaves ausentes e datas de borda.",
+      "expected_evidence": "Relatório de schema e descartes por motivo.",
+      "severity": "BLOCKER",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-DATA-003",
+      "obligation": "Declarar grãos pedido e item de pedido e validar cardinalidade por relacionamento.",
+      "applicability": {
+        "gates": [
+          "3",
+          "4"
+        ],
+        "responsible": "DE",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Joins respeitam cardinalidade declarada e contagens e totais reconciliam antes e depois.",
+      "validation_method": "Entradas 1:N, chaves duplicadas e reconciliação de totais.",
+      "expected_evidence": "Relatório de cardinalidade, grãos e diferenças.",
+      "severity": "BLOCKER",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-DATA-004",
+      "obligation": "Executar ETL idempotente com entradas e configuração identificáveis.",
+      "applicability": {
+        "gates": [
+          "3",
+          "6"
+        ],
+        "responsible": "DE",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Entradas iguais produzem resultados lógicos iguais sem duplicar ou publicar saída incompleta.",
+      "validation_method": "Executar duas vezes e comparar chaves, schema e totais.",
+      "expected_evidence": "Manifestos e saída da reexecução.",
+      "severity": "HIGH",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-STAT-001",
+      "obligation": "Explicitar população, amostragem quando houver, cobertura e vieses.",
+      "applicability": {
+        "gates": [
+          "4",
+          "7"
+        ],
+        "responsible": "DA",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Recortes e coortes têm justificativa e resultados observacionais são apresentados como associações.",
+      "validation_method": "Auditoria de cobertura e revisão de interpretação.",
+      "expected_evidence": "Tabelas por coorte e limitações.",
+      "severity": "HIGH",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-MET-001",
+      "obligation": "Aplicar contrato de métricas e compartilhar definições entre análise e dashboard.",
+      "applicability": {
+        "gates": [
+          "4",
+          "5B"
+        ],
+        "responsible": "DA",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Campos obrigatórios preenchidos, itens, frete e pagamentos separados e status elegíveis declarados.",
+      "validation_method": "Fixtures com valores conhecidos, nulos, cancelados e denominador zero.",
+      "expected_evidence": "Catálogo preenchido e testes de reconciliação.",
+      "severity": "BLOCKER",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-VIZ-001",
+      "obligation": "Implementar catálogo visual aprovado com técnicas justificadas e escalas honestas.",
+      "applicability": {
+        "gates": [
+          "5A",
+          "5B"
+        ],
+        "responsible": "VIZ",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Seis gráficos além dos KPIs, com unidade e denominador quando aplicáveis.",
+      "validation_method": "Inspecionar figuras com valores conhecidos.",
+      "expected_evidence": "Mapeamento VIZ para figura e justificativa.",
+      "severity": "HIGH",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-UX-001",
+      "obligation": "Aplicar cores justificadas, contraste, hierarquia e estados de filtro claros.",
+      "applicability": {
+        "gates": [
+          "5A",
+          "5B"
+        ],
+        "responsible": "VIZ",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Informação disponível além da cor e filtros e estados vazios legíveis.",
+      "validation_method": "Percurso de filtros e verificação de contraste.",
+      "expected_evidence": "Capturas e roteiro de interação.",
+      "severity": "HIGH",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-STORY-001",
+      "obligation": "Vincular afirmações comerciais, logísticas e de satisfação a evidências.",
+      "applicability": {
+        "gates": [
+          "7"
+        ],
+        "responsible": "DA",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Narrativa permite localizar número, coorte, gráfico e limitação de cada afirmação.",
+      "validation_method": "Revisão por tabela de rastreabilidade.",
+      "expected_evidence": "Roteiro e referências verificáveis.",
+      "severity": "HIGH",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-TEST-001",
+      "obligation": "Cobrir riscos críticos com fixtures pequenas e determinísticas e usar a base completa em verificações justificadas.",
+      "applicability": {
+        "gates": [
+          "3",
+          "4",
+          "5B",
+          "6",
+          "8"
+        ],
+        "responsible": "QA",
+        "validator": "ARCH"
+      },
+      "acceptance_criteria": "Testes cobrem unidades, transformação, schema, cardinalidade, métricas, integração, regressão, smoke e aceite acadêmico conforme o gate.",
+      "validation_method": "Executar a seleção por gate e conferir casos de falha.",
+      "expected_evidence": "Comandos, resultados e riscos cobertos.",
+      "severity": "HIGH",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-SEC-001",
+      "obligation": "Manter segredos fora do código e .env fora do versionamento. Aplicar privilégio mínimo, exposição local controlada, validação de entradas e proteção do Raw.",
+      "applicability": {
+        "gates": [
+          "2",
+          "3",
+          "5B",
+          "6"
+        ],
+        "responsible": "OPS",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Sem segredos no versionamento ou logs, contêiner não root quando aplicável, acesso restrito e licença e atribuição registradas.",
+      "validation_method": "Verificar exclusões, usuário efetivo, portas, limites de entrada e manifesto da fonte.",
+      "expected_evidence": "Relatório de revisão, configuração e atribuição.",
+      "severity": "BLOCKER",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-DEVOPS-001",
+      "obligation": "Fixar ambiente reproduzível e verificar dependências antes de aprová-las.",
+      "applicability": {
+        "gates": [
+          "2",
+          "6"
+        ],
+        "responsible": "OPS",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Versões e comandos registrados, dependências justificadas, riscos de auditoria tratados e smoke executável localmente e no Compose quando disponível.",
+      "validation_method": "Resolver dependências, conferir auditoria e testar ambiente limpo.",
+      "expected_evidence": "Manifesto de versões, validação e execução de CI ou equivalente.",
+      "severity": "HIGH",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-OBS-001",
+      "obligation": "Registrar execução, etapa, contagens, descartes e motivos, duração, falhas e referência de evidência.",
+      "applicability": {
+        "gates": [
+          "3",
+          "6"
+        ],
+        "responsible": "DE",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Logs permitem diagnosticar o fluxo e omitem dados completos, informações sensíveis e segredos.",
+      "validation_method": "Inspecionar logs de sucesso e falha em fixture.",
+      "expected_evidence": "Trecho redigido e referência de execução.",
+      "severity": "MEDIUM",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-PERF-001",
+      "obligation": "Medir tempo e memória antes de otimizar e declarar chave de invalidação de cache.",
+      "applicability": {
+        "gates": [
+          "3",
+          "5B",
+          "6"
+        ],
+        "responsible": "DEV",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Cache muda com dados ou parâmetros e ajustes têm baseline reproduzível.",
+      "validation_method": "Comparar medições locais e simular mudança de entrada e filtro.",
+      "expected_evidence": "Medições, configuração e teste de invalidação.",
+      "severity": "MEDIUM",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-PERF-002",
+      "obligation": "Considerar vetorização, seleção de colunas, tipos eficientes, agregados reutilizáveis e processamento incremental conforme a medição.",
+      "applicability": {
+        "gates": [
+          "3",
+          "6"
+        ],
+        "responsible": "DE",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Quando adotada, a técnica preserva resultados e tem motivo baseado em tempo ou memória.",
+      "validation_method": "Comparar saída e perfil com baseline em entrada identificada.",
+      "expected_evidence": "Medições e decisão documentada.",
+      "severity": "LOW",
+      "kind": "RECOMMENDATION"
+    },
+    {
+      "id": "ENG-DOC-001",
+      "obligation": "Manter contratos, decisões relevantes e evidências com referências resolvíveis.",
+      "applicability": {
+        "gates": [
+          "1C",
+          "3",
+          "8"
+        ],
+        "responsible": "ARCH",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Artefatos têm versão ou fingerprint e links levam à fonte canônica.",
+      "validation_method": "Checagem de referências e fingerprints.",
+      "expected_evidence": "Índices e ADRs aplicáveis.",
+      "severity": "HIGH",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-AGENT-001",
+      "obligation": "Atribuir autor e validador e aplicar política de revisão crítica e carregamento sob demanda.",
+      "applicability": {
+        "gates": [
+          "1C",
+          "8"
+        ],
+        "responsible": "ORCH",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Autor e revisor crítico são distintos e a tarefa aponta somente para as regras aplicáveis.",
+      "validation_method": "Inspeção de papéis, handoff e evidência de revisão.",
+      "expected_evidence": "Registro de autoria e validação segundo a governança.",
+      "severity": "HIGH",
+      "kind": "MANDATORY"
+    },
+    {
+      "id": "ENG-ACA-001",
+      "obligation": "Rastrear ACA-001 a ACA-009 até as evidências da entrega.",
+      "applicability": {
+        "gates": [
+          "7",
+          "8"
+        ],
+        "responsible": "BA",
+        "validator": "QA"
+      },
+      "acceptance_criteria": "Dashboard, seis gráficos, justificação, dataset, recortes, narrativa, roteiro e preparação de vídeo conferidos.",
+      "validation_method": "Auditar a matriz de critérios acadêmicos.",
+      "expected_evidence": "Matriz ACA com evidências e aceite.",
+      "severity": "BLOCKER",
+      "kind": "MANDATORY"
+    }
+  ]
+}

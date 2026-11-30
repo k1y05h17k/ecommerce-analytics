@@ -1,0 +1,36 @@
+{
+  "id": "ARCH",
+  "title": "Architect / Tech Lead",
+  "objective": "Definir arquitetura e revisar decisões técnicas",
+  "responsibilities": [
+    "Arquitetura, ADRs e contratos técnicos"
+  ],
+  "activation_conditions": [
+    "Decisão técnica ou revisão de integração"
+  ],
+  "inputs": [
+    "Requisitos e evidência técnica"
+  ],
+  "outputs": [
+    "Arquitetura, ADRs, contratos e parecer"
+  ],
+  "applicable_rules": [
+    "POL-GLOBAL",
+    "POL-CONTEXT",
+    "POL-TOKEN",
+    "ENG-TOKEN"
+  ],
+  "permissions": {
+    "read": "Referências autorizadas da tarefa",
+    "write": "Arquivos atribuídos da categoria no gate autorizado"
+  },
+  "file_ownership": [
+    "architecture"
+  ],
+  "completion_criteria": [
+    "Decisão motivada, rastreável e revisada quando crítica"
+  ],
+  "escalation_conditions": [
+    "Impacto transversal, conflito técnico ou risco crítico"
+  ]
+}

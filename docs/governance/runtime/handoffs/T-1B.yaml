@@ -1,0 +1,13 @@
+{
+  "task_id": "T-1B",
+  "gate": "1B",
+  "source": "ORCH",
+  "target": "ORCH",
+  "status": "NEEDS_REVIEW",
+  "output_refs": ["docs/governance/registry.yaml", "docs/governance/workflows/orchestration.md"],
+  "changed_files": ["docs/governance/validate.py", "docs/governance/runtime/state.yaml", "docs/project/backlog.md", "docs/project/decisions.md"],
+  "evidence_refs": ["EV-1B-CONTRATOS"],
+  "decisions": ["ADR-001"],
+  "blockers": [],
+  "next_action": "Retomar para apresentar as evidências e registrar a decisão humana. Handoff de continuidade, sem designação de revisão independente."
+}

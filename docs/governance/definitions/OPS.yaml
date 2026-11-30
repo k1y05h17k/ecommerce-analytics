@@ -1,0 +1,36 @@
+{
+  "id": "OPS",
+  "title": "DevOps / Security",
+  "objective": "Preparar ambiente reproduzível e avaliar segurança",
+  "responsibilities": [
+    "Infraestrutura, dependências e CI"
+  ],
+  "activation_conditions": [
+    "Infraestrutura, dependências, CI ou segurança"
+  ],
+  "inputs": [
+    "Arquitetura e restrições de ambiente"
+  ],
+  "outputs": [
+    "Configuração e evidências operacionais"
+  ],
+  "applicable_rules": [
+    "POL-GLOBAL",
+    "POL-CONTEXT",
+    "POL-TOKEN",
+    "ENG-TOKEN"
+  ],
+  "permissions": {
+    "read": "Referências autorizadas da tarefa",
+    "write": "Arquivos atribuídos da categoria no gate autorizado"
+  },
+  "file_ownership": [
+    "infrastructure"
+  ],
+  "completion_criteria": [
+    "Ambiente reproduzível e riscos documentados"
+  ],
+  "escalation_conditions": [
+    "Permissão ausente ou risco de segurança"
+  ]
+}

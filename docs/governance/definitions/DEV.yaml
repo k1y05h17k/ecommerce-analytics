@@ -1,0 +1,36 @@
+{
+  "id": "DEV",
+  "title": "Dashboard Developer",
+  "objective": "Integrar dados, filtros e cache no dashboard",
+  "responsibilities": [
+    "Dashboard e integração"
+  ],
+  "activation_conditions": [
+    "Contrato de UX aprovado e implementação autorizada"
+  ],
+  "inputs": [
+    "Contrato visual e dados preparados"
+  ],
+  "outputs": [
+    "Dashboard e integração"
+  ],
+  "applicable_rules": [
+    "POL-GLOBAL",
+    "POL-CONTEXT",
+    "POL-TOKEN",
+    "ENG-TOKEN"
+  ],
+  "permissions": {
+    "read": "Referências autorizadas da tarefa",
+    "write": "Arquivos atribuídos da categoria no gate autorizado"
+  },
+  "file_ownership": [
+    "dashboard"
+  ],
+  "completion_criteria": [
+    "Interações verificadas com os dados esperados"
+  ],
+  "escalation_conditions": [
+    "Falha de integração ou mudança de contrato"
+  ]
+}

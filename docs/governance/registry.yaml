@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "roles": {
+    "ORCH": "definitions/ORCH.yaml",
+    "BA": "definitions/BA.yaml",
+    "ARCH": "definitions/ARCH.yaml",
+    "DE": "definitions/DE.yaml",
+    "DA": "definitions/DA.yaml",
+    "VIZ": "definitions/VIZ.yaml",
+    "DEV": "definitions/DEV.yaml",
+    "OPS": "definitions/OPS.yaml",
+    "QA": "definitions/QA.yaml"
+  },
+  "policies": {
+    "POL-GLOBAL": "policies/global.md",
+    "POL-CONTEXT": "policies/context-management.md",
+    "POL-TOKEN": "policies/token-budget.md",
+    "ENG-TOKEN": "../engineering-standards/ENG-TOKEN.md"
+  }
+}

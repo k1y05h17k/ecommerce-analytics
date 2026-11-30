@@ -1,0 +1,22 @@
+{
+  "types": {
+    "task_id": "text",
+    "gate": "text",
+    "source": "role",
+    "target": "role",
+    "status": "status",
+    "output_refs": "list",
+    "changed_files": "list",
+    "evidence_refs": "list",
+    "decisions": "list",
+    "blockers": "list",
+    "next_action": "text"
+  },
+  "statuses": [
+    "COMPLETE",
+    "BLOCKED",
+    "NEEDS_REVIEW"
+  ],
+  "budget_policy": "POL-TOKEN",
+  "rules": "Referencie artefatos. Use listas vazias quando não aplicável. Omita histórico integral, logs e datasets."
+}

@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "gate": "1C",
+  "decision_ref": "docs/project/decisions.md#adr-001--local-canônico-da-governança",
+  "reviewer_ref": "docs/governance/definitions/QA.yaml",
+  "prior_review_evidence_ref": "EV-1C-QA-RESULTADOS-REPORTADOS",
+  "criterion_review_status": "PENDING",
+  "criteria": [
+    {
+      "id": "R01",
+      "description": "Single Source of Truth",
+      "rule_refs": [
+        "ENG-TOKEN-009"
+      ],
+      "artifact_refs": [
+        "docs/project/decisions.md#adr-001--local-canônico-da-governança",
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "acceptance_criteria": "Cada política e contrato de governança tem uma fonte canônica em docs/governance/.",
+      "validation_method": "Seguir os pontos de entrada e comparar os destinos com ADR-001.",
+      "evidence_refs": [
+        "EV-1C-RASTREABILIDADE-CRITERIOS"
+      ]
+    },
+    {
+      "id": "R02",
+      "description": "Consistência entre políticas, registry, contratos, arquitetura e backlog",
+      "rule_refs": [
+        "ENG-DOC-001",
+        "ENG-AGENT-001"
+      ],
+      "artifact_refs": [
+        "docs/governance/policies/global.md",
+        "docs/governance/registry.yaml",
+        "docs/governance/contracts/handoff.yaml",
+        "docs/architecture/overview.md",
+        "docs/project/backlog.md#t-1c--arquitetura-e-padrões-eng"
+      ],
+      "acceptance_criteria": "As fontes concordam sobre papéis, entregas e condições da tarefa 1C.",
+      "validation_method": "Cruzar as referências e confrontar as atribuições e condições nas cinco fontes.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R03",
+      "description": "Carregamento progressivo de contexto",
+      "rule_refs": [
+        "ENG-TOKEN-001",
+        "ENG-TOKEN-002"
+      ],
+      "artifact_refs": [
+        "docs/governance/policies/context-management.md",
+        "docs/governance/runtime/state.yaml",
+        "docs/governance/runtime/context-index.yaml"
+      ],
+      "acceptance_criteria": "A retomada segue L0–L3 e abre evidências sob demanda.",
+      "validation_method": "Traçar a leitura prescrita desde o estado até as evidências necessárias.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R04",
+      "description": "Reutilização e invalidação de evidências",
+      "rule_refs": [
+        "ENG-TOKEN-003",
+        "ENG-TOKEN-007"
+      ],
+      "artifact_refs": [
+        "docs/governance/policies/context-management.md",
+        "docs/governance/runtime/context-index.yaml",
+        "docs/governance/runtime/evidence-index.yaml"
+      ],
+      "acceptance_criteria": "A reutilização exige compatibilidade e validade. Alterações invalidam as dependências afetadas.",
+      "validation_method": "Inspecionar status, fingerprints e dependências das evidências selecionadas para a revisão.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R05",
+      "description": "Ativação seletiva dos agentes",
+      "rule_refs": [
+        "ENG-TOKEN-006",
+        "ENG-TOKEN-014",
+        "ENG-AGENT-001"
+      ],
+      "artifact_refs": [
+        "docs/governance/registry.yaml",
+        "docs/governance/workflows/orchestration.md",
+        "docs/governance/definitions/QA.yaml"
+      ],
+      "acceptance_criteria": "Cada ativação tem trabalho delimitado e condição satisfeita.",
+      "validation_method": "Relacionar papéis selecionados às condições de ativação e ao escopo do gate.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R06",
+      "description": "Ausência de dependências circulares",
+      "rule_refs": [
+        "ENG-AGENT-001",
+        "ENG-ARCH-001"
+      ],
+      "artifact_refs": [
+        "docs/governance/workflows/dag.yaml",
+        "docs/architecture/overview.md"
+      ],
+      "acceptance_criteria": "O fluxo de governança e as dependências planejadas entre módulos admitem ordenação topológica.",
+      "validation_method": "Extrair as arestas declaradas e verificar a existência de ordem topológica para cada grafo.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R07",
+      "description": "Propriedade de arquivos e concorrência",
+      "rule_refs": [
+        "ENG-AGENT-001"
+      ],
+      "artifact_refs": [
+        "docs/governance/registry.yaml",
+        "docs/governance/workflows/orchestration.md",
+        "docs/governance/contracts/handoff.yaml",
+        "docs/project/backlog.md#t-1c--arquitetura-e-padrões-eng"
+      ],
+      "acceptance_criteria": "A atribuição identifica o proprietário e impede escritores simultâneos no mesmo arquivo.",
+      "validation_method": "Seguir as atribuições no registry e nas definições e conferir o controle de escrita no fluxo e no handoff.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R08",
+      "description": "Separação entre implementação e aprovação",
+      "rule_refs": [
+        "ENG-AGENT-001",
+        "POL-GLOBAL"
+      ],
+      "artifact_refs": [
+        "docs/governance/workflows/orchestration.md",
+        "docs/governance/definitions/QA.yaml",
+        "docs/governance/policies/global.md",
+        "docs/governance/runtime/state.yaml"
+      ],
+      "acceptance_criteria": "Autoria, revisão independente e aprovação humana têm responsabilidades distintas.",
+      "validation_method": "Confrontar atribuições, origem dos resultados reportados e condição de aprovação no estado.",
+      "evidence_refs": [
+        "EV-1C-QA-RESULTADOS-REPORTADOS"
+      ]
+    },
+    {
+      "id": "R09",
+      "description": "Aplicabilidade das regras ENG-*",
+      "rule_refs": [
+        "ENG-AGENT-001",
+        "ENG-TOKEN-005"
+      ],
+      "artifact_refs": [
+        "docs/engineering-standards/ENG-catalog.yaml",
+        "docs/engineering-standards/ENG-TOKEN.md",
+        "docs/architecture/overview.md",
+        "docs/governance/registry.yaml"
+      ],
+      "acceptance_criteria": "As regras selecionadas correspondem ao gate, à tarefa, ao responsável e ao validador aplicáveis.",
+      "validation_method": "Cruzar a seleção arquitetural com aplicabilidade e papéis do catálogo e do registry.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R10",
+      "description": "Critérios de aceitação verificáveis",
+      "rule_refs": [
+        "ENG-TEST-001",
+        "ENG-DOC-001"
+      ],
+      "artifact_refs": [
+        "docs/engineering-standards/ENG-catalog.yaml",
+        "docs/engineering-standards/ENG-TOKEN.md",
+        "docs/project/requirements.md"
+      ],
+      "acceptance_criteria": "Cada critério aplicável permite identificar a condição de aceite, o método e a evidência esperada.",
+      "validation_method": "Inspecionar os critérios e relacionar cada condição a um método com resultado observável.",
+      "evidence_refs": [
+        "EV-1C-RASTREABILIDADE-CRITERIOS"
+      ]
+    },
+    {
+      "id": "R11",
+      "description": "Modularidade e direção das dependências",
+      "rule_refs": [
+        "ENG-ARCH-001"
+      ],
+      "artifact_refs": [
+        "docs/architecture/overview.md"
+      ],
+      "acceptance_criteria": "As fronteiras declaram responsabilidades, interfaces e dependências dirigidas, com dados desacoplados da UI.",
+      "validation_method": "Inspecionar as dependências permitidas e as entradas e saídas de cada módulo.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R12",
+      "description": "Proporcionalidade da arquitetura",
+      "rule_refs": [
+        "ENG-ARCH-001",
+        "ENG-DESIGN-001"
+      ],
+      "artifact_refs": [
+        "docs/architecture/overview.md",
+        "docs/project/requirements.md",
+        "docs/governance/policies/global.md"
+      ],
+      "acceptance_criteria": "Módulos e stack atendem aos requisitos aprovados na escala local prevista.",
+      "validation_method": "Relacionar componentes e tecnologias aos requisitos e às restrições de escala.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R13",
+      "description": "Granularidade por pedido e item",
+      "rule_refs": [
+        "ENG-DATA-003",
+        "ENG-MET-001"
+      ],
+      "artifact_refs": [
+        "docs/architecture/overview.md",
+        "docs/architecture/metric-contract.yaml"
+      ],
+      "acceptance_criteria": "Pedido e item de pedido têm grãos distintos e sua aplicação às métricas está prevista.",
+      "validation_method": "Conferir as fronteiras de agregação e os campos do contrato para declarar o grão.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R14",
+      "description": "Prevenção de duplicidades em joins",
+      "rule_refs": [
+        "ENG-DATA-003"
+      ],
+      "artifact_refs": [
+        "docs/architecture/overview.md",
+        "docs/architecture/metric-contract.yaml"
+      ],
+      "acceptance_criteria": "O desenho prevê cardinalidade, agregação no grão adequado e reconciliação de contagens e totais.",
+      "validation_method": "Inspecionar o tratamento previsto de relações 1:N, chaves duplicadas e totais inflados.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R15",
+      "description": "Preservação dos requisitos acadêmicos",
+      "rule_refs": [
+        "ENG-ACA-001"
+      ],
+      "artifact_refs": [
+        "docs/project/requirements.md",
+        "docs/architecture/overview.md",
+        "docs/project/backlog.md#t-1c--arquitetura-e-padrões-eng"
+      ],
+      "acceptance_criteria": "ACA-001 a ACA-009 permanecem preservados e vinculados às entregas previstas.",
+      "validation_method": "Comparar os requisitos aprovados com a cobertura da arquitetura e dos gates responsáveis.",
+      "evidence_refs": [
+        "EV-1C-QA-RESULTADOS-REPORTADOS"
+      ]
+    },
+    {
+      "id": "R16",
+      "description": "Preservação das seis visualizações",
+      "rule_refs": [
+        "ENG-VIZ-001",
+        "ENG-ACA-001"
+      ],
+      "artifact_refs": [
+        "docs/project/requirements.md",
+        "docs/architecture/overview.md"
+      ],
+      "acceptance_criteria": "VIZ-001 a VIZ-006 permanecem previstas com suas definições aprovadas.",
+      "validation_method": "Cruzar o catálogo visual canônico com a cobertura e as referências arquiteturais.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R17",
+      "description": "Segurança e restrições operacionais",
+      "rule_refs": [
+        "POL-GLOBAL",
+        "ENG-SEC-001"
+      ],
+      "artifact_refs": [
+        "docs/governance/policies/global.md",
+        "docs/architecture/overview.md",
+        "docs/governance/runtime/state.yaml",
+        "docs/governance/workflows/orchestration.md"
+      ],
+      "acceptance_criteria": "O desenho respeita as restrições operacionais e prevê os controles de segurança aplicáveis.",
+      "validation_method": "Inspecionar limites de acesso e execução, proteção de Raw, segredos e restrições registradas.",
+      "evidence_refs": [
+        "EV-1C-QA-RESULTADOS-REPORTADOS"
+      ]
+    },
+    {
+      "id": "R18",
+      "description": "Ausência de abstrações desnecessárias",
+      "rule_refs": [
+        "ENG-DESIGN-001"
+      ],
+      "artifact_refs": [
+        "docs/architecture/overview.md"
+      ],
+      "acceptance_criteria": "As abstrações propostas têm caso de uso e consumidores identificáveis.",
+      "validation_method": "Inspecionar interfaces, camadas e generalizações propostas e relacioná-las a consumidores concretos.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R19",
+      "description": "Consistência dos gates e dependências",
+      "rule_refs": [
+        "POL-GLOBAL",
+        "ENG-TOKEN-015"
+      ],
+      "artifact_refs": [
+        "docs/project/backlog.md#t-1c--arquitetura-e-padrões-eng",
+        "docs/project/decisions.md",
+        "docs/governance/runtime/state.yaml",
+        "docs/governance/workflows/dag.yaml"
+      ],
+      "acceptance_criteria": "Sequência, dependências e condições de avanço concordam com as decisões aprovadas e o estado.",
+      "validation_method": "Cruzar os gates e pré-condições entre as fontes e conferir o bloqueio corrente.",
+      "evidence_refs": []
+    },
+    {
+      "id": "R20",
+      "description": "Capacidade de iniciar GATE 2 sem pendências arquiteturais impeditivas",
+      "rule_refs": [
+        "ENG-ARCH-001",
+        "POL-GLOBAL"
+      ],
+      "artifact_refs": [
+        "docs/architecture/overview.md",
+        "docs/project/backlog.md#t-1c--arquitetura-e-padrões-eng",
+        "docs/governance/runtime/state.yaml",
+        "docs/governance/runtime/evidence-index.yaml"
+      ],
+      "acceptance_criteria": "O parecer identifica se existe pendência arquitetural impeditiva para o próximo gate e preserva as condições de aprovação.",
+      "validation_method": "Confrontar os achados de arquitetura com os pré-requisitos registrados para o GATE 2.",
+      "evidence_refs": []
+    }
+  ]
+}

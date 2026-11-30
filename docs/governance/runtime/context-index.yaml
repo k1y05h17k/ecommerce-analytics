@@ -1,0 +1,241 @@
+{
+  "entries": [
+    {
+      "path": "docs/project/requirements.md",
+      "fingerprint": "b3da790509f815829a24f912333c4c1ac5cecf804ddd65854dc3506b14c673b0",
+      "summary_ref": "docs/project/requirements.md",
+      "dependencies": [],
+      "reviewed_at": "2026-11-29T21:15:26.812270+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/project/decisions.md",
+      "fingerprint": "c7ba026aaed1b183ca2113d76354f9ed44210807838fe87f87ba34d739f6e11b",
+      "summary_ref": "docs/project/decisions.md",
+      "dependencies": [
+        "docs/project/requirements.md"
+      ],
+      "reviewed_at": "2026-11-29T23:06:40.586182+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/registry.yaml",
+      "fingerprint": "0dbe74a3114e6857e98c01f6eb852dcd2cb691dffd8093420ad0679607a78327",
+      "summary_ref": "docs/governance/registry.yaml",
+      "dependencies": [
+        "docs/project/decisions.md",
+        "docs/governance/definitions/ORCH.yaml",
+        "docs/governance/definitions/BA.yaml",
+        "docs/governance/definitions/ARCH.yaml",
+        "docs/governance/definitions/DE.yaml",
+        "docs/governance/definitions/DA.yaml",
+        "docs/governance/definitions/VIZ.yaml",
+        "docs/governance/definitions/DEV.yaml",
+        "docs/governance/definitions/OPS.yaml",
+        "docs/governance/definitions/QA.yaml"
+      ],
+      "reviewed_at": "2026-11-29T22:22:48.005511+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/workflows/orchestration.md",
+      "fingerprint": "1a2f6c3a00916a45c121b2d4a2d087dcd086df46a0bbe9a64de36d43bc227496",
+      "summary_ref": "docs/governance/workflows/orchestration.md",
+      "dependencies": [
+        "docs/governance/registry.yaml"
+      ],
+      "reviewed_at": "2026-11-29T22:22:48.005511+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/workflows/compatibility.md",
+      "fingerprint": "d4f5d10e0c3d9c15369b0a785c1b10bb1883656e6598b7eb526f73084184d941",
+      "summary_ref": "docs/governance/workflows/compatibility.md",
+      "dependencies": [
+        "docs/project/decisions.md"
+      ],
+      "reviewed_at": "2026-11-29T22:22:48.005511+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/workflows/dag.yaml",
+      "fingerprint": "fa05b89ab9b0ff38cc74fd93fc1f4fbabf5d38d6f970b031515df0d029a81fb9",
+      "summary_ref": "docs/governance/workflows/dag.yaml",
+      "dependencies": [
+        "docs/governance/registry.yaml"
+      ],
+      "reviewed_at": "2026-11-29T22:22:48.005511+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/contracts/handoff.yaml",
+      "fingerprint": "a17f7c639846044adc2fc91cbc8ae80196fbaf854b8f755bdadf9ee8311cecc3",
+      "summary_ref": "docs/governance/contracts/handoff.yaml",
+      "dependencies": [
+        "docs/governance/registry.yaml"
+      ],
+      "reviewed_at": "2026-11-29T22:22:48.005511+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/definitions/ORCH.yaml",
+      "fingerprint": "24877ade74af44e86785927f1eee0a58135366aa89b8badd07fe4cb96099e4bc",
+      "summary_ref": "docs/governance/definitions/ORCH.yaml",
+      "dependencies": [],
+      "reviewed_at": "2026-11-29T22:22:57.168209+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/definitions/BA.yaml",
+      "fingerprint": "6349f5849b75a025cd16c90bdfc5a3e5e8a744b041368c50a10297032b9f5a90",
+      "summary_ref": "docs/governance/definitions/BA.yaml",
+      "dependencies": [],
+      "reviewed_at": "2026-11-29T22:22:57.168209+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/definitions/ARCH.yaml",
+      "fingerprint": "6c5ac563d9a1a02dbdc288220147e645b4e70cacfb9928798b67c3690dde6465",
+      "summary_ref": "docs/governance/definitions/ARCH.yaml",
+      "dependencies": [],
+      "reviewed_at": "2026-11-29T22:22:57.168209+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/definitions/DE.yaml",
+      "fingerprint": "47481723c783c72dc20a106538d03ca6f3292494a407a41a9b93131a9c4783b9",
+      "summary_ref": "docs/governance/definitions/DE.yaml",
+      "dependencies": [],
+      "reviewed_at": "2026-11-29T22:22:57.168209+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/definitions/DA.yaml",
+      "fingerprint": "c08eb6eb144ed9219482fdb381222ae69047650c730e5b421372e99896ac8825",
+      "summary_ref": "docs/governance/definitions/DA.yaml",
+      "dependencies": [],
+      "reviewed_at": "2026-11-29T22:22:57.168209+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/definitions/VIZ.yaml",
+      "fingerprint": "2485ab65224208e464cbf32a6ca79b2140c8bcadc33093bb4ee9bd6d59c21778",
+      "summary_ref": "docs/governance/definitions/VIZ.yaml",
+      "dependencies": [],
+      "reviewed_at": "2026-11-29T22:22:57.168209+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/definitions/DEV.yaml",
+      "fingerprint": "49330ad9800714618ee084b3e0b6266a4aee0dc9e86a7d6f5b3e30569b96ab9a",
+      "summary_ref": "docs/governance/definitions/DEV.yaml",
+      "dependencies": [],
+      "reviewed_at": "2026-11-29T22:22:57.168209+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/definitions/OPS.yaml",
+      "fingerprint": "36975d2d69f0f27b18b991e1098a3501d7494e373a8090c75680f12ac37c14d7",
+      "summary_ref": "docs/governance/definitions/OPS.yaml",
+      "dependencies": [],
+      "reviewed_at": "2026-11-29T22:22:57.168209+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/definitions/QA.yaml",
+      "fingerprint": "2327d7685c3fb963352e8c03b0dd873229f662b818e691c2e1ed36f02198a2f7",
+      "summary_ref": "docs/governance/definitions/QA.yaml",
+      "dependencies": [],
+      "reviewed_at": "2026-11-29T22:22:57.168209+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/engineering-standards/ENG-TOKEN.md",
+      "fingerprint": "5d80b4ee0ad88a976ccfb6b35772f1ce2c406bdab4a3f8783a561284616453d9",
+      "summary_ref": "docs/engineering-standards/ENG-TOKEN.md",
+      "dependencies": [],
+      "reviewed_at": "2026-11-29T22:30:48.225146+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/architecture/metric-contract.yaml",
+      "fingerprint": "1612fc8165e4e3eb4c1dc06c728f41a49ee72f07ca067c15f6f6afa6cf38bd7c",
+      "summary_ref": "docs/architecture/metric-contract.yaml",
+      "dependencies": [],
+      "reviewed_at": "2026-11-29T22:30:48.225146+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/engineering-standards/ENG-catalog.yaml",
+      "fingerprint": "1c04e106ee15da5f90ebd8f617bb6075579d5034723751cb75af696246a4ee8c",
+      "summary_ref": "docs/engineering-standards/ENG-catalog.yaml",
+      "dependencies": [
+        "docs/governance/registry.yaml",
+        "docs/engineering-standards/ENG-TOKEN.md"
+      ],
+      "reviewed_at": "2026-11-29T22:30:48.225146+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/architecture/overview.md",
+      "fingerprint": "5fd0fa70eed619e183a0b463129360310cebec2899550fb148de7df505636899",
+      "summary_ref": "docs/architecture/overview.md",
+      "dependencies": [
+        "docs/project/decisions.md",
+        "docs/project/requirements.md",
+        "docs/architecture/metric-contract.yaml",
+        "docs/engineering-standards/ENG-catalog.yaml"
+      ],
+      "reviewed_at": "2026-11-29T22:30:48.225146+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/contracts/foundation-review.yaml",
+      "fingerprint": "02238892c4429b16c81038bc675d20e211e0db272698f04b785776656632954a",
+      "summary_ref": "docs/governance/contracts/foundation-review.yaml",
+      "dependencies": [
+        "docs/architecture/metric-contract.yaml",
+        "docs/architecture/overview.md",
+        "docs/engineering-standards/ENG-TOKEN.md",
+        "docs/engineering-standards/ENG-catalog.yaml",
+        "docs/governance/contracts/handoff.yaml",
+        "docs/governance/definitions/QA.yaml",
+        "docs/governance/registry.yaml",
+        "docs/governance/workflows/dag.yaml",
+        "docs/governance/workflows/orchestration.md",
+        "docs/project/decisions.md",
+        "docs/project/requirements.md"
+      ],
+      "reviewed_at": "2026-11-29T23:00:30.171244+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/project/backlog.md",
+      "summary_ref": "docs/project/backlog.md",
+      "dependencies": [
+        "docs/project/decisions.md"
+      ],
+      "fingerprint": "2f172a7ac59a4c12b6f60954dba35fef0e789996729bab871809a122b492b15a",
+      "reviewed_at": "2026-11-30T17:14:41.987860+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "infrastructure/README.md",
+      "fingerprint": "af72b474237c162d115a78638b3acdbcfb3b63c42764556cb6901927d32f23b5",
+      "summary_ref": "infrastructure/README.md",
+      "dependencies": [
+        ".gitignore",
+        ".dockerignore",
+        "Dockerfile",
+        "compose.yaml",
+        "requirements.txt",
+        "infrastructure/smoke.py",
+        "docs/project/backlog.md",
+        "docs/architecture/overview.md",
+        "docs/engineering-standards/ENG-catalog.yaml"
+      ],
+      "reviewed_at": "2026-11-30T17:14:41.987860+00:00",
+      "status": "VALID"
+    }
+  ]
+}

@@ -1,0 +1,728 @@
+{
+  "entries": [
+    {
+      "evidence_id": "EV-1A-VALIDACAO",
+      "artifact_ref": "docs/governance/validate.py",
+      "input_fingerprint": "ea7f13b3883d70a932c61c8598cafe1bbf233c5bd0dbebeb21fddf56968b4814",
+      "command": "python3 docs/governance/validate.py",
+      "environment": "Linux x86_64, Python 3.14.4, sandbox gerenciado",
+      "result": {
+        "automated": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T09",
+          "T10"
+        ],
+        "qualitative": {
+          "T08": "Revisão textual. Entradas encaminham às políticas. Metas estão na política de orçamento. O catálogo referencia os procedimentos e acrescenta critérios verificáveis.",
+          "T09": "Aceites comparados com as decisões aprovadas no GATE 0.",
+          "T10": "Nomes e condições de aprovação de 1 e 5 conferidos no backlog e nas decisões."
+        },
+        "manual": "Workspace confirmado. git init e mkdir em .agents retornaram sistema de arquivos somente leitura.",
+        "limitations": "T03–T06 usam fixtures temporárias. A verificação prova o comportamento do procedimento, sem medir tokens ou validar ambiente de produto."
+      },
+      "timestamp": "2026-11-29T21:15:50.221255+00:00",
+      "dependencies": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/governance/validate.py",
+        "docs/governance/policies/global.md",
+        "docs/governance/policies/context-management.md",
+        "docs/governance/policies/token-budget.md",
+        "docs/governance/runtime/state.yaml",
+        "docs/governance/runtime/context-index.yaml",
+        "docs/project/requirements.md",
+        "docs/project/backlog.md",
+        "docs/project/decisions.md",
+        "docs/engineering-standards/ENG-TOKEN.md"
+      ],
+      "status": "STALE"
+    },
+    {
+      "evidence_id": "EV-1A-LAYOUT",
+      "artifact_ref": "docs/governance/validate.py",
+      "input_fingerprint": "221226f68f7ce5cefc827b702337b17c626c06ed397d19c54dd606fb05593b22",
+      "command": "python3 docs/governance/validate.py --layout-only",
+      "environment": "Linux x86_64, Python 3.14.4, sandbox gerenciado",
+      "result": {
+        "automated": [
+          "T01",
+          "T02",
+          "T07",
+          "LAYOUT_REFERENCES",
+          "LAYOUT_GATE_1B",
+          "ENG_TOKEN_CATALOG"
+        ],
+        "qualitative": {
+          "T08": "Políticas canônicas únicas. Entradas continuam como referências. ADR consolida a decisão de localização.",
+          "T10": "Conferência dirigida da sequência e das condições de aprovação dos gates após ajuste na tarefa 1A."
+        },
+        "reused_checks": {
+          "source": "EV-1A-VALIDACAO",
+          "checks": [
+            "T03",
+            "T04",
+            "T05",
+            "T06",
+            "T09"
+          ],
+          "basis": "Validade do conjunto original conferida antes das alterações. Fixtures e funções de comparação preservadas. Requisitos preservados, com SHA-256 reconferido em T02. Resultados parciais reaproveitados, com registro agregado anterior STALE."
+        },
+        "not_run": [
+          "Suíte integral",
+          "Validação de histórico e diff Git",
+          "Teste em sessão nova dos dois clientes"
+        ],
+        "failed": []
+      },
+      "timestamp": "2026-11-29T21:20:12.056765+00:00",
+      "dependencies": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/governance/validate.py",
+        "docs/governance/policies/global.md",
+        "docs/governance/policies/context-management.md",
+        "docs/governance/policies/token-budget.md",
+        "docs/governance/runtime/state.yaml",
+        "docs/governance/runtime/context-index.yaml",
+        "docs/project/requirements.md",
+        "docs/project/backlog.md",
+        "docs/project/decisions.md",
+        "docs/engineering-standards/ENG-TOKEN.md"
+      ],
+      "status": "STALE"
+    },
+    {
+      "evidence_id": "EV-1B-CONTRATOS",
+      "artifact_ref": "docs/governance/validate.py",
+      "input_fingerprint": "ddd3aad3fb9dc6370b7439fe2296ed8d4d414a1e28d337bb5f9698d1c56bf016",
+      "command": "python3 docs/governance/validate.py --gate-1b",
+      "environment": "Linux x86_64, Python 3.14.4, sandbox gerenciado",
+      "timestamp": "2026-11-29T22:22:48.005511+00:00",
+      "dependencies": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/engineering-standards/ENG-TOKEN.md",
+        "docs/governance/contracts/handoff.yaml",
+        "docs/governance/definitions/ARCH.yaml",
+        "docs/governance/definitions/BA.yaml",
+        "docs/governance/definitions/DA.yaml",
+        "docs/governance/definitions/DE.yaml",
+        "docs/governance/definitions/DEV.yaml",
+        "docs/governance/definitions/OPS.yaml",
+        "docs/governance/definitions/ORCH.yaml",
+        "docs/governance/definitions/QA.yaml",
+        "docs/governance/definitions/VIZ.yaml",
+        "docs/governance/policies/context-management.md",
+        "docs/governance/policies/global.md",
+        "docs/governance/policies/token-budget.md",
+        "docs/governance/registry.yaml",
+        "docs/governance/runtime/context-index.yaml",
+        "docs/governance/runtime/handoffs/T-1B.yaml",
+        "docs/governance/runtime/state.yaml",
+        "docs/governance/validate.py",
+        "docs/governance/workflows/compatibility.md",
+        "docs/governance/workflows/dag.yaml",
+        "docs/governance/workflows/orchestration.md",
+        "docs/project/backlog.md",
+        "docs/project/decisions.md",
+        "docs/project/requirements.md"
+      ],
+      "status": "STALE",
+      "result": {
+        "checks": [
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T15",
+          "T16",
+          "T17",
+          "T18",
+          "T19",
+          "T20",
+          "T21",
+          "T22"
+        ],
+        "methods": {
+          "fixtures": [
+            "T15",
+            "T17",
+            "T18",
+            "T19"
+          ],
+          "static": [
+            "T11",
+            "T12",
+            "T13",
+            "T14",
+            "T15",
+            "T16",
+            "T20",
+            "T21",
+            "T22"
+          ]
+        },
+        "qualitative": "Propriedade e política de revisão conferidas pelo autor. Matriz baseada em evidências anteriores, sem teste nativo ou revisão independente.",
+        "reused": "ADR-001 e documentação de compatibilidade já consultada. A evidência agregada do 1A fica histórica após avançar o estado.",
+        "failed": []
+      }
+    },
+    {
+      "evidence_id": "EV-1C-ARQUITETURA",
+      "artifact_ref": "docs/architecture/overview.md",
+      "input_fingerprint": "afbcf03720d68744dbf53f8fe7969c2a3f56b0d4997d7c529f81e98456e7bd6a",
+      "command": "python3 docs/governance/validate.py --gate-1c",
+      "environment": "Linux x86_64, Python 3.14.4, sandbox gerenciado",
+      "timestamp": "2026-11-29T22:30:48.225146+00:00",
+      "dependencies": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/architecture/metric-contract.yaml",
+        "docs/architecture/overview.md",
+        "docs/engineering-standards/ENG-TOKEN.md",
+        "docs/engineering-standards/ENG-catalog.yaml",
+        "docs/governance/contracts/handoff.yaml",
+        "docs/governance/definitions/ARCH.yaml",
+        "docs/governance/definitions/BA.yaml",
+        "docs/governance/definitions/DA.yaml",
+        "docs/governance/definitions/DE.yaml",
+        "docs/governance/definitions/DEV.yaml",
+        "docs/governance/definitions/OPS.yaml",
+        "docs/governance/definitions/ORCH.yaml",
+        "docs/governance/definitions/QA.yaml",
+        "docs/governance/definitions/VIZ.yaml",
+        "docs/governance/policies/context-management.md",
+        "docs/governance/policies/global.md",
+        "docs/governance/policies/token-budget.md",
+        "docs/governance/registry.yaml",
+        "docs/governance/runtime/context-index.yaml",
+        "docs/governance/runtime/handoffs/T-1B.yaml",
+        "docs/governance/runtime/state.yaml",
+        "docs/governance/validate.py",
+        "docs/governance/workflows/compatibility.md",
+        "docs/governance/workflows/dag.yaml",
+        "docs/governance/workflows/orchestration.md",
+        "docs/project/backlog.md",
+        "docs/project/decisions.md",
+        "docs/project/requirements.md"
+      ],
+      "status": "STALE",
+      "result": {
+        "automated_static": [
+          "T23",
+          "T24",
+          "T25",
+          "T26",
+          "T27",
+          "T28",
+          "T29",
+          "T30",
+          "T31",
+          "T33",
+          "T34"
+        ],
+        "qualitative": {
+          "T24": "Inspeção pelo autor. ENG-AGENT referencia a política operacional, sem redefinir ENG-TOKEN.",
+          "T25": "Cada obrigação foi relacionada a um método e evidência a produzir no gate aplicável.",
+          "T32": "Revisão pelo autor. Layout é planejado, limites diretos por responsabilidade e sem camada de orquestração de produto. Foram criados somente documentação e contrato."
+        },
+        "reused": "ADR-001 e EV-1B-CONTRATOS. Fingerprint agregado de 1B validado antes da atualização. Registry e DAG reutilizados, com evidência agregada preservada como histórica.",
+        "pending": "Revisão humana independente das decisões críticas. Testes de produto e versões são de gates futuros. Suíte integral de governança pendente.",
+        "failed": []
+      }
+    },
+    {
+      "evidence_id": "EV-1C-REVISAO-RODADA",
+      "artifact_ref": "docs/governance/validate.py",
+      "input_fingerprint": "afbcf03720d68744dbf53f8fe7969c2a3f56b0d4997d7c529f81e98456e7bd6a",
+      "command": "python3 docs/governance/validate.py; python3 docs/governance/validate.py --gate-1b; python3 docs/governance/validate.py --gate-1c",
+      "environment": "Linux x86_64, Python 3.14.4, sandbox gerenciado",
+      "result": {
+        "review_status": "BLOCKED",
+        "execution_mode": "ORCH, rodada diagnóstica única. Sem parecer QA independente.",
+        "prior_evidence_status": {
+          "EV-1A-LAYOUT": "STALE",
+          "EV-1B-CONTRATOS": "STALE",
+          "EV-1C-ARQUITETURA": "VALID"
+        },
+        "exit_codes": [
+          0,
+          1,
+          0
+        ],
+        "passed": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T09",
+          "T10",
+          "LAYOUT_REFERENCES",
+          "ENG_TOKEN_CATALOG",
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T15",
+          "T16",
+          "T17",
+          "T18",
+          "T19",
+          "T20",
+          "T23",
+          "T24",
+          "T25",
+          "T26",
+          "T27",
+          "T28",
+          "T29",
+          "T30",
+          "T31",
+          "T33",
+          "T34"
+        ],
+        "failed": [
+          "T21"
+        ],
+        "not_run": {
+          "T08": "Qualitativo, sem parecer novo",
+          "T22": "Execução interrompida em T21",
+          "T32": "Qualitativo, sem parecer novo",
+          "LAYOUT_GATE_1B": "Aplicável somente antes da criação da estrutura 1B",
+          "R01–R20": "Parecer QA independente pendente"
+        },
+        "limitations": "Fixtures e inspeções estáticas de governança. Nenhum teste funcional do produto.",
+        "findings": [
+          {
+            "id": "FND-1C-01",
+            "severity": "HIGH",
+            "rule_ref": "ENG-TEST-001",
+            "artifact_ref": "docs/governance/validate.py:273",
+            "evidence": "T21 falhou porque espera estado ativo 1B e handoff de 1B. O estado atual aponta para 1C com 1B aprovado. O modo abortou antes de T22.",
+            "impact": "A suíte consolidada não passa no estado atual e o modo 1B interrompe a verificação de políticas.",
+            "recommended_action": "Após autorização, separar fixture histórica de 1B da validação do estado corrente e executar rodada de confirmação.",
+            "blocking": true
+          },
+          {
+            "id": "FND-1C-02",
+            "severity": "BLOCKER",
+            "rule_ref": "ENG-AGENT-001",
+            "artifact_ref": "docs/governance/workflows/orchestration.md",
+            "evidence": "Delegação nativa herda acesso de escrita, sem opção de impor somente leitura ao subagente nesta sessão.",
+            "impact": "O parecer independente R01–R20 não pode ser emitido nas condições autorizadas.",
+            "recommended_action": "Solicitar avaliação QA humana independente ou disponibilizar delegação com permissões somente leitura.",
+            "blocking": true
+          }
+        ]
+      },
+      "timestamp": "2026-11-29T22:33:50.273121+00:00",
+      "dependencies": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/architecture/metric-contract.yaml",
+        "docs/architecture/overview.md",
+        "docs/engineering-standards/ENG-TOKEN.md",
+        "docs/engineering-standards/ENG-catalog.yaml",
+        "docs/governance/contracts/handoff.yaml",
+        "docs/governance/definitions/ARCH.yaml",
+        "docs/governance/definitions/BA.yaml",
+        "docs/governance/definitions/DA.yaml",
+        "docs/governance/definitions/DE.yaml",
+        "docs/governance/definitions/DEV.yaml",
+        "docs/governance/definitions/OPS.yaml",
+        "docs/governance/definitions/ORCH.yaml",
+        "docs/governance/definitions/QA.yaml",
+        "docs/governance/definitions/VIZ.yaml",
+        "docs/governance/policies/context-management.md",
+        "docs/governance/policies/global.md",
+        "docs/governance/policies/token-budget.md",
+        "docs/governance/registry.yaml",
+        "docs/governance/runtime/context-index.yaml",
+        "docs/governance/runtime/handoffs/T-1B.yaml",
+        "docs/governance/runtime/state.yaml",
+        "docs/governance/validate.py",
+        "docs/governance/workflows/compatibility.md",
+        "docs/governance/workflows/dag.yaml",
+        "docs/governance/workflows/orchestration.md",
+        "docs/project/backlog.md",
+        "docs/project/decisions.md",
+        "docs/project/requirements.md"
+      ],
+      "status": "FAILED",
+      "finding_dispositions": {
+        "FND-1C-01": {
+          "status": "RESOLVED",
+          "independent_confirmation": "CONFIRMED",
+          "accepted_by": "HUMAN",
+          "evidence_ref": "EV-1C-T21-REMEDIACAO",
+          "independent_confirmation_ref": "EV-1C-QA-PARECER-FINAL-REPORTADO",
+          "decision_ref": "docs/project/decisions.md#d-005--aceite-humano-final-do-gate-1c"
+        },
+        "FND-1C-02": {
+          "status": "RESOLVED",
+          "accepted_by": "HUMAN",
+          "evidence_ref": "EV-1C-QA-PARECER-FINAL-REPORTADO",
+          "decision_ref": "docs/project/decisions.md#d-005--aceite-humano-final-do-gate-1c"
+        },
+        "FND-1C-03": {
+          "status": "ACCEPTED_WITH_REMARKS",
+          "severity": "LOW",
+          "evidence_ref": "EV-1C-QA-PARECER-FINAL-REPORTADO",
+          "decision_ref": "docs/project/decisions.md#d-005--aceite-humano-final-do-gate-1c",
+          "note": "Resultado independente reportado pela pessoa responsável. A conferência direta abrangeu o registro local da decisão. Parecer integral, logs e fingerprints originais indisponíveis."
+        },
+        "FND-1C-04": {
+          "status": "DEFERRED",
+          "severity": "LOW",
+          "target_gate": "2",
+          "rule_ref": "ENG-SEC-001",
+          "decision_ref": "docs/project/decisions.md#d-005--aceite-humano-final-do-gate-1c",
+          "acceptance_ref": "docs/project/backlog.md#critérios-de-aceite-do-gate-2"
+        }
+      }
+    },
+    {
+      "evidence_id": "EV-1C-T21-REMEDIACAO",
+      "artifact_ref": "docs/governance/test_gate_state.py",
+      "input_fingerprint": "06d756c4c20cbbc0eac30727a57eceb225635c5c3d89fac681f020d4fdb2ce46",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 docs/governance/test_gate_state.py; python3 docs/governance/validate.py --gate-1b-state",
+      "environment": "Linux x86_64, Python 3.14.4, sandbox gerenciado",
+      "timestamp": "2026-11-29T22:37:15.850583+00:00",
+      "dependencies": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/architecture/metric-contract.yaml",
+        "docs/architecture/overview.md",
+        "docs/engineering-standards/ENG-TOKEN.md",
+        "docs/engineering-standards/ENG-catalog.yaml",
+        "docs/governance/contracts/handoff.yaml",
+        "docs/governance/definitions/ARCH.yaml",
+        "docs/governance/definitions/BA.yaml",
+        "docs/governance/definitions/DA.yaml",
+        "docs/governance/definitions/DE.yaml",
+        "docs/governance/definitions/DEV.yaml",
+        "docs/governance/definitions/OPS.yaml",
+        "docs/governance/definitions/ORCH.yaml",
+        "docs/governance/definitions/QA.yaml",
+        "docs/governance/definitions/VIZ.yaml",
+        "docs/governance/policies/context-management.md",
+        "docs/governance/policies/global.md",
+        "docs/governance/policies/token-budget.md",
+        "docs/governance/registry.yaml",
+        "docs/governance/runtime/context-index.yaml",
+        "docs/governance/runtime/handoffs/T-1B.yaml",
+        "docs/governance/runtime/state.yaml",
+        "docs/governance/test_gate_state.py",
+        "docs/governance/validate.py",
+        "docs/governance/workflows/compatibility.md",
+        "docs/governance/workflows/dag.yaml",
+        "docs/governance/workflows/orchestration.md",
+        "docs/project/backlog.md",
+        "docs/project/decisions.md",
+        "docs/project/requirements.md"
+      ],
+      "status": "STALE",
+      "result": {
+        "passed": [
+          "REG-001",
+          "REG-002",
+          "REG-003",
+          "REG-004",
+          "REG-005",
+          "REG-006",
+          "REG-007",
+          "REG-008",
+          "T01",
+          "T34",
+          "T21",
+          "T22"
+        ],
+        "failed": [],
+        "findings": {
+          "FND-1C-01": "Corrigido e verificado pelo autor; aceite humano pendente.",
+          "FND-1C-02": "Pendente. GATE 1C continua BLOCKED."
+        },
+        "historical_evidence": {
+          "EV-1C-ARQUITETURA": "STALE após mudança de estado e validador.",
+          "EV-1C-REVISAO-RODADA": "Falha preservada como histórico; fingerprint anterior à correção."
+        },
+        "limitations": "Fixtures temporárias e verificações focadas. Suíte integral não repetida. Nenhuma revisão independente realizada nesta remediação."
+      }
+    },
+    {
+      "evidence_id": "EV-1C-ACEITE-REMEDIACAO",
+      "artifact_ref": "docs/governance/runtime/state.yaml",
+      "input_fingerprint": "464b8aaf480c54ad3c35373522be8ce4041a3213e14ef017f9974753f67c4d90",
+      "command": "Registro da decisão humana e conferência de referências e SHA-256",
+      "environment": "Linux x86_64, Python 3.14.4, sandbox gerenciado",
+      "timestamp": "2026-11-29T22:38:30.279077+00:00",
+      "dependencies": [
+        "docs/project/decisions.md",
+        "docs/governance/runtime/state.yaml",
+        "docs/governance/registry.yaml",
+        "docs/architecture/overview.md",
+        "docs/engineering-standards/ENG-catalog.yaml",
+        "docs/project/requirements.md"
+      ],
+      "status": "STALE",
+      "result": {
+        "review_refs": [
+          "docs/project/decisions.md#adr-001--local-canônico-da-governança",
+          "docs/governance/runtime/state.yaml",
+          "docs/governance/registry.yaml",
+          "docs/architecture/overview.md",
+          "docs/engineering-standards/ENG-catalog.yaml",
+          "docs/project/requirements.md",
+          "docs/governance/runtime/evidence-index.yaml"
+        ],
+        "finding_records": "EV-1C-REVISAO-RODADA",
+        "accepted_evidence": "EV-1C-T21-REMEDIACAO",
+        "note": "O fingerprint da remediação era válido antes da atualização do estado. A evidência executada fica histórica após a alteração administrativa. Nenhum teste reexecutado."
+      },
+      "review_successor_ref": "EV-1C-RASTREABILIDADE-CRITERIOS"
+    },
+    {
+      "evidence_id": "EV-1C-QA-RESULTADOS-REPORTADOS",
+      "artifact_ref": "docs/governance/runtime/evidence-index.yaml",
+      "input_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "command": "Transcrição dos resultados fornecidos na autorização humana.",
+      "environment": "Sessão QA anterior conforme relato humano.",
+      "timestamp": "2026-11-29T23:00:30.171244+00:00",
+      "dependencies": [],
+      "status": "VALID",
+      "result": {
+        "source": "Autorização humana da tarefa GATE 1C — REVIEW TRACEABILITY REMEDIATION, seção 1.",
+        "limitations": "Registro dos resultados fornecidos pela pessoa responsável. Parecer integral, identidade do revisor, logs, fingerprints originais e parecer por critério indisponíveis nesta sessão.",
+        "operational_independence": "CONFIRMED",
+        "sandbox": "read-only",
+        "approval_policy": "never",
+        "approved_checks": [
+          "T01–T34",
+          "REG-001–REG-008"
+        ],
+        "findings": {
+          "FND-1C-01": "Confirmado independentemente.",
+          "FND-1C-02": "Aberto até a conclusão do parecer por critério."
+        },
+        "preserved_requirements": "ACA-001–ACA-009",
+        "gate_status": "BLOCKED",
+        "validity_scope": "Validade do registro da comunicação humana. O fingerprint do conteúdo reportado identifica o relato registrado.",
+        "reported_payload_fingerprint": "7f617c97d01fd0d5a5271bbba19f83fe4e176bc4f61efbf8abef8bae93c648ed"
+      }
+    },
+    {
+      "evidence_id": "EV-1C-RASTREABILIDADE-CRITERIOS",
+      "artifact_ref": "docs/governance/contracts/foundation-review.yaml",
+      "input_fingerprint": "f5c63191777e0c775ed60773647fdd527093e3d98d5d09d3c23fa01fda1a7f0b",
+      "command": "Verificação incremental local em Python 3 com pathlib, json, re e hashlib.",
+      "environment": "Sessão DEV com escrita autorizada no workspace e política never.",
+      "timestamp": "2026-11-29T23:00:30.171244+00:00",
+      "dependencies": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/architecture/metric-contract.yaml",
+        "docs/architecture/overview.md",
+        "docs/engineering-standards/ENG-TOKEN.md",
+        "docs/engineering-standards/ENG-catalog.yaml",
+        "docs/governance/contracts/foundation-review.yaml",
+        "docs/governance/contracts/handoff.yaml",
+        "docs/governance/definitions/QA.yaml",
+        "docs/governance/policies/context-management.md",
+        "docs/governance/policies/global.md",
+        "docs/governance/registry.yaml",
+        "docs/governance/runtime/context-index.yaml",
+        "docs/governance/runtime/state.yaml",
+        "docs/governance/workflows/dag.yaml",
+        "docs/governance/workflows/orchestration.md",
+        "docs/project/backlog.md",
+        "docs/project/decisions.md",
+        "docs/project/requirements.md"
+      ],
+      "status": "STALE",
+      "result": {
+        "validated": [
+          "20 critérios",
+          "IDs únicos",
+          "Referências resolvíveis",
+          "Ausência de duplicação",
+          "Localização pelo estado e sucessor do aceite anterior",
+          "Consistência com ADR-001",
+          "GATE 1C BLOCKED"
+        ],
+        "prior_review_ref": "EV-1C-QA-RESULTADOS-REPORTADOS",
+        "limitations": "Verificação de rastreabilidade. Parecer QA R01–R20 pendente. T01–T34 e REG-001–REG-008 não reexecutados."
+      }
+    },
+    {
+      "evidence_id": "EV-1C-QA-PARECER-FINAL-REPORTADO",
+      "artifact_ref": "docs/project/decisions.md#d-005--aceite-humano-final-do-gate-1c",
+      "input_fingerprint": "3b836dab306791c6509e7491ba1b0c916be26128d9dc8bc158cc0ce3ebd74322",
+      "command": "Registro do resumo fornecido na mensagem de aceite humano.",
+      "environment": "Sessão atual de registro documental",
+      "timestamp": "2026-11-29T23:06:40.586182+00:00",
+      "dependencies": [
+        "docs/project/decisions.md"
+      ],
+      "status": "VALID",
+      "result": {
+        "source": "Mensagem humana «GATE 1C — FINAL HUMAN ACCEPTANCE», seção Decisão humana.",
+        "reported_status": "COMPLETE_WITH_REMARKS",
+        "reported_counts": {
+          "PASS": 18,
+          "PASS_WITH_REMARKS": 2,
+          "FAIL": 0,
+          "BLOCKED": 0
+        },
+        "operational_independence": "CONFIRMED",
+        "sandbox": "read-only",
+        "independently_confirmed_finding": "FND-1C-01",
+        "architecture_ready_for_gate": "2",
+        "validity_scope": "Proveniência e conteúdo do resumo humano. SHA-256 das entradas atuais do registro.",
+        "limitations": "Parecer integral, resultado individual R01–R20, logs e fingerprints originais indisponíveis nesta sessão."
+      }
+    },
+    {
+      "evidence_id": "EV-1C-ACEITE-HUMANO-FINAL",
+      "artifact_ref": "docs/project/decisions.md#d-005--aceite-humano-final-do-gate-1c",
+      "input_fingerprint": "11878b12c94d5b33d16639390467c2e49cf2e56fbfc4115b9a7c7e6c729e645d",
+      "command": "Persistência da decisão humana.",
+      "environment": "Sessão atual de registro documental",
+      "timestamp": "2026-11-29T23:06:40.586182+00:00",
+      "dependencies": [
+        "docs/governance/runtime/state.yaml",
+        "docs/project/backlog.md",
+        "docs/project/decisions.md"
+      ],
+      "status": "STALE",
+      "result": {
+        "approved_by": "HUMAN",
+        "status": "APPROVED_WITH_REMARKS",
+        "basis_ref": "EV-1C-QA-PARECER-FINAL-REPORTADO",
+        "findings_closed": [
+          "FND-1C-01",
+          "FND-1C-02"
+        ],
+        "finding_accepted_with_remarks": "FND-1C-03",
+        "finding_deferred": "FND-1C-04",
+        "next_action": "Aguardar autorização humana para iniciar o GATE 2. Na retomada, consultar os critérios de aceite e as pendências operacionais."
+      }
+    },
+    {
+      "evidence_id": "EV-2-ATIVACAO-AUTORIZADA",
+      "artifact_ref": "docs/governance/runtime/state.yaml",
+      "input_fingerprint": "bba13fadc18b0883ecbffc608a17c7368884fa1aa91f29acf4bd345163e270d3",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 docs/governance/test_gate_state.py",
+      "environment": "Linux x86_64, Python 3.14.4, sandbox DEV com escrita no workspace",
+      "timestamp": "2026-11-30T17:08:29.080817+00:00",
+      "dependencies": [
+        "docs/governance/runtime/state.yaml",
+        "docs/governance/test_gate_state.py",
+        "docs/governance/validate.py",
+        "docs/project/backlog.md",
+        "docs/project/decisions.md"
+      ],
+      "status": "STALE",
+      "result": {
+        "authorized_by": "HUMAN",
+        "authorization_ref": "GATE 2 — AUTHORIZED STATE TRANSITION (mensagem humana nesta sessão)",
+        "prior_acceptance_ref": "EV-1C-ACEITE-HUMANO-FINAL",
+        "previous_gate": "1C",
+        "previous_gate_status": "APPROVED_WITH_REMARKS",
+        "current_gate": "2",
+        "current_gate_status": "IN_PROGRESS",
+        "passed": [
+          "REG-001",
+          "REG-002",
+          "REG-003",
+          "REG-004",
+          "REG-005",
+          "REG-006",
+          "REG-007",
+          "REG-008",
+          "REG-009",
+          "REG-010",
+          "T01",
+          "T34"
+        ],
+        "pending_finding": {
+          "id": "FND-1C-04",
+          "rule_ref": "ENG-SEC-001",
+          "gate": "2"
+        },
+        "next_action": "Aguardar Prompt 05."
+      },
+      "status_note": "Registro histórico da autorização. O estado e o backlog foram atualizados pelo T-2. As 12 regressões registradas pertencem à rodada de ativação."
+    },
+    {
+      "evidence_id": "EV-2-INFRA-ESTATICA",
+      "artifact_ref": "infrastructure/README.md",
+      "input_fingerprint": "56dadacada8a6c4791612b5f46c8d8a8b4302ef66ac5a65bcf25467e083db78a",
+      "command": "docker compose config --format json; revisão das propriedades resolvidas e do Dockerfile e .dockerignore; ast.parse do smoke; git check-ignore em repositório temporário com caminhos sintéticos",
+      "environment": "Linux x86_64, Python 3.14.4, Docker CLI 29.10.1, Compose v5.8.0, sandbox gerenciado",
+      "timestamp": "2026-11-30T17:14:41.987860+00:00",
+      "dependencies": [
+        ".gitignore",
+        ".dockerignore",
+        "Dockerfile",
+        "compose.yaml",
+        "requirements.txt",
+        "infrastructure/smoke.py",
+        "docs/engineering-standards/ENG-catalog.yaml"
+      ],
+      "status": "VALID",
+      "result": {
+        "rules": [
+          "ENG-DEVOPS-001",
+          "ENG-SEC-001"
+        ],
+        "finding_ref": "FND-1C-04",
+        "scope": "Configuração e sintaxe estáticas. Fixture de exclusões Git em /tmp.",
+        "verified": [
+          "Compose sem rede, portas ou volumes e com filesystem somente leitura",
+          "Capabilities removidas e no-new-privileges",
+          "Dockerfile declara UID/GID 10001",
+          "Contexto de build limitado",
+          "Exclusões para .env, dados, credenciais AWS e venv na fixture"
+        ],
+        "acceptance": "PENDING"
+      }
+    },
+    {
+      "evidence_id": "EV-2-INFRA-EXECUCAO",
+      "artifact_ref": "infrastructure/README.md",
+      "input_fingerprint": "56dadacada8a6c4791612b5f46c8d8a8b4302ef66ac5a65bcf25467e083db78a",
+      "command": "python3 infrastructure/smoke.py; pip install --dry-run com índice padrão e PyPI explícito; consulta HTTPS ao PyPI; docker info; docker compose build smoke com BUILDX_CONFIG em /tmp",
+      "environment": "Linux x86_64, Python 3.14.4, Docker CLI 29.10.1, Compose v5.8.0, sandbox gerenciado",
+      "timestamp": "2026-11-30T17:14:41.987860+00:00",
+      "dependencies": [
+        ".gitignore",
+        ".dockerignore",
+        "Dockerfile",
+        "compose.yaml",
+        "requirements.txt",
+        "infrastructure/smoke.py",
+        "docs/engineering-standards/ENG-catalog.yaml"
+      ],
+      "status": "PENDING",
+      "result": {
+        "python": "Smoke encerrou na checagem de versão. Python 3.12 ausente do PATH.",
+        "dependencies": "pip não encontrou distribuições. A consulta direta ao PyPI falhou na resolução DNS.",
+        "docker": "Docker info e build com configuração Buildx gravável retornaram permission denied no socket. A origem da restrição requer comparação fora do sandbox.",
+        "remaining": [
+          "Resolução, lock e auditoria",
+          "Smoke local e no Compose",
+          "Verificação em execução para ENG-SEC-001"
+        ]
+      }
+    }
+  ]
+}
