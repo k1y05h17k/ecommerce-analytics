@@ -1,21 +1,13 @@
 """Exercita a stack com uma tabela sintética em memória."""
+
 import argparse
-from importlib.metadata import version
-from io import BytesIO
 import os
 import sys
+from importlib.metadata import version
+from io import BytesIO
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--require-non-root", action="store_true")
-    args = parser.parse_args()
-
-    if sys.version_info[:2] != (3, 12):
-        parser.exit(1, f"Esperado Python 3.12, encontrado {sys.version.split()[0]}.\n")
-    if args.require_non_root and os.geteuid() == 0:
-        parser.exit(1, "O contêiner deve executar com usuário não root.\n")
-
+def check_stack():
     import pandas as pd
     import plotly.express as px
     from streamlit.testing.v1 import AppTest
@@ -35,6 +27,18 @@ def main():
     if len(app.exception) or [item.value for item in app.markdown] != ["Ambiente OK"]:
         raise RuntimeError("Streamlit não renderizou a aplicação de teste.")
 
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-non-root", action="store_true")
+    args = parser.parse_args()
+
+    if sys.version_info[:2] != (3, 12):
+        parser.exit(1, f"Esperado Python 3.12, encontrado {sys.version.split()[0]}.\n")
+    if args.require_non_root and os.geteuid() == 0:
+        parser.exit(1, "O contêiner deve executar com usuário não root.\n")
+
+    check_stack()
     print(f"Python {sys.version.split()[0]}")
     for package in ("pandas", "pyarrow", "plotly", "streamlit"):
         print(f"{package} {version(package)}")

@@ -565,7 +565,7 @@
     {
       "evidence_id": "EV-1C-QA-PARECER-FINAL-REPORTADO",
       "artifact_ref": "docs/project/decisions.md#d-005--aceite-humano-final-do-gate-1c",
-      "input_fingerprint": "3b836dab306791c6509e7491ba1b0c916be26128d9dc8bc158cc0ce3ebd74322",
+      "input_fingerprint": "f5b27a03c34036b8c1047b648ea502cc6de773d2cb13ec0addc6fcc09074d53c",
       "command": "Registro do resumo fornecido na mensagem de aceite humano.",
       "environment": "Sessão atual de registro documental",
       "timestamp": "2026-11-29T23:06:40.586182+00:00",
@@ -588,7 +588,8 @@
         "architecture_ready_for_gate": "2",
         "validity_scope": "Proveniência e conteúdo do resumo humano. SHA-256 das entradas atuais do registro.",
         "limitations": "Parecer integral, resultado individual R01–R20, logs e fingerprints originais indisponíveis nesta sessão."
-      }
+      },
+      "status_note": "Fingerprint documental reconciliado por ORCH. D-006 foi acrescentada e D-005 foi preservada integralmente."
     },
     {
       "evidence_id": "EV-1C-ACEITE-HUMANO-FINAL",
@@ -678,7 +679,7 @@
         "infrastructure/smoke.py",
         "docs/engineering-standards/ENG-catalog.yaml"
       ],
-      "status": "VALID",
+      "status": "STALE",
       "result": {
         "rules": [
           "ENG-DEVOPS-001",
@@ -694,7 +695,8 @@
           "Exclusões para .env, dados, credenciais AWS e venv na fixture"
         ],
         "acceptance": "PENDING"
-      }
+      },
+      "status_note": "Configuração, fontes de dependências e critérios de verificação foram atualizados. Usar a matriz atual do GATE 2."
     },
     {
       "evidence_id": "EV-2-INFRA-EXECUCAO",
@@ -712,7 +714,7 @@
         "infrastructure/smoke.py",
         "docs/engineering-standards/ENG-catalog.yaml"
       ],
-      "status": "PENDING",
+      "status": "STALE",
       "result": {
         "python": "Smoke encerrou na checagem de versão. Python 3.12 ausente do PATH.",
         "dependencies": "pip não encontrou distribuições. A consulta direta ao PyPI falhou na resolução DNS.",
@@ -722,6 +724,1172 @@
           "Smoke local e no Compose",
           "Verificação em execução para ENG-SEC-001"
         ]
+      },
+      "status_note": "Configuração, fontes de dependências e critérios de verificação foram atualizados. Usar a matriz atual do GATE 2."
+    },
+    {
+      "evidence_id": "EV-2-UBUNTU-HUMANO",
+      "artifact_ref": "infrastructure/README.md",
+      "input_fingerprint": "2045d9661708b2620114a0ab2b8eda462982b32a1ed2245049b8f58c8f0f990d",
+      "command": "Confirmação humana na mensagem GATE 2 — INFRASTRUCTURE COMPLETION",
+      "environment": "Terminal Ubuntu autorizado, conforme relato humano",
+      "timestamp": "2026-11-30T17:29:14.820253+00:00",
+      "dependencies": [
+        "docs/project/backlog.md"
+      ],
+      "status": "STALE",
+      "result": {
+        "provenance": "HUMAN_REPORTED",
+        "authorization": "Continuidade e conclusão da implementação do GATE 2",
+        "confirmed": [
+          "Docker",
+          "Docker Compose",
+          "DNS e conectividade",
+          "Ambiente Python",
+          "Git 2.53.0",
+          "Repositório inicializado",
+          "Branch main"
+        ],
+        "scope": "Disponibilidade reportada. Sem saídas dos testes INF do checkout atualizado."
+      },
+      "status_note": "Fingerprint anterior ao delta de EV-2-IMAGE-DIGEST-PIN. Resultados originais preservados como histórico."
+    },
+    {
+      "evidence_id": "EV-2-INFRA-COMPLETUDE",
+      "artifact_ref": "infrastructure/README.md",
+      "input_fingerprint": "45d1c29ce4164b532efbd0b1929f2e3629736c0b0a0c547a7f631da80570f87f",
+      "command": "git status/diff/log/check-ignore/ls-files/grep; ast.parse e tomllib; docker compose config; runpy com fixture Argon2; make help e make -n; make build e make check; pip install uv isolado; pytest de host",
+      "environment": "Sandbox Linux x86_64, Git 2.53.0 branch main HEAD 21abea5, Python 3.14.4, Docker Compose v5.8.0",
+      "timestamp": "2026-11-30T17:29:14.820253+00:00",
+      "dependencies": [
+        ".env.example",
+        ".gitignore",
+        ".dockerignore",
+        "Dockerfile",
+        "compose.yaml",
+        "Makefile",
+        "README.md",
+        "infrastructure/README.md",
+        "pyproject.toml",
+        "app/main.py",
+        "infrastructure/smoke.py",
+        "infrastructure/jupyter_config.py",
+        "tests/test_infrastructure.py",
+        "docs/architecture/overview.md",
+        "docs/project/requirements.md",
+        "docs/engineering-standards/ENG-catalog.yaml",
+        "docs/engineering-standards/ENG-TOKEN.md",
+        "docs/project/backlog.md"
+      ],
+      "status": "STALE",
+      "result": {
+        "implementation": "BLOCKED",
+        "checks": {
+          "INF-001": {
+            "status": "BLOCKED",
+            "detail": "Runtime alvo 3.12.16. Execução direta disponível apenas em CPython 3.14.4."
+          },
+          "INF-002": {
+            "status": "BLOCKED",
+            "detail": "Instalação isolada do uv via pip no PyPI não encontrou distribuição. Resolução conjunta indisponível."
+          },
+          "INF-003": {
+            "status": "BLOCKED",
+            "detail": "uv.lock ausente. uv lock --check indisponível."
+          },
+          "INF-004": {
+            "status": "BLOCKED",
+            "detail": "Dockerfile revisado estaticamente, com cache, sync locked e UID 10001. Digests de imagens ainda pendentes."
+          },
+          "INF-005": {
+            "status": "PASS",
+            "detail": "docker compose config --quiet e inspeção do modelo JSON com profiles lab e test."
+          },
+          "INF-006": {
+            "status": "BLOCKED",
+            "detail": "make build recebeu permission denied no socket Docker."
+          },
+          "INF-007": {
+            "status": "BLOCKED",
+            "detail": "Inicialização Streamlit depende de imagem ou ambiente Python resolvido."
+          },
+          "INF-008": {
+            "status": "BLOCKED",
+            "detail": "Inicialização JupyterLab depende de imagem resolvida."
+          },
+          "INF-009": {
+            "status": "BLOCKED",
+            "detail": "Loopback declarado e fixture de senha passou, incluindo ausência de hash. Login e publicação efetiva pendentes."
+          },
+          "INF-010": {
+            "status": "BLOCKED",
+            "detail": "USER 10001:10001 declarado nas duas imagens. id -u em contêiner pendente."
+          },
+          "INF-011": {
+            "status": "BLOCKED",
+            "detail": "Pytest 9.0.2 do host iniciou, mas a coleta ficou bloqueada por Streamlit ausente; runtime alvo pendente."
+          },
+          "INF-012": {
+            "status": "BLOCKED",
+            "detail": "Ruff indisponível na sessão. Configuração TOML parseada."
+          },
+          "INF-013": {
+            "status": "PASS",
+            "detail": "make help executado e os dez alvos inspecionados com make -n. Execução dos alvos dependentes acompanha INF-006/011/012."
+          },
+          "INF-014": {
+            "status": "BLOCKED",
+            "detail": "FND-1C-04 com controles estáticos verificados. Auditoria e execução pendentes. Manifesto do insumo oficial permanece vinculado à ingestão."
+          },
+          "INF-015": {
+            "status": "PASS",
+            "detail": "Template vazio de credencial, nenhuma exclusão já rastreada e nenhum padrão de chave privada ou token AWS/GitHub/Slack no HEAD e nos arquivos de implementação revisados. Cobertura limitada aos padrões e entradas verificados."
+          },
+          "INF-016": {
+            "status": "PASS",
+            "detail": "git check-ignore no checkout confirmou .env, dados Raw, credenciais e venv. .env.example está elegível. Allowlist Docker revisada estaticamente."
+          },
+          "INF-017": {
+            "status": "PASS",
+            "detail": "git diff HEAD confirma arquivos de arquitetura preservados."
+          },
+          "INF-018": {
+            "status": "PASS",
+            "detail": "git diff HEAD confirma requisitos ACA preservados."
+          },
+          "INF-019": {
+            "status": "PASS",
+            "detail": "Políticas, ENG-TOKEN e validador preservados no diff. OPS centralizou a execução sem regressões de gates. Índices e próxima ação atualizados."
+          },
+          "INF-020": {
+            "status": "PASS",
+            "detail": "README e guia documentam comandos de lock, digests, auditoria, smoke e serviços."
+          }
+        },
+        "finding_ref": "FND-1C-04",
+        "finding_status": "PENDING",
+        "handoff": "QA independente deve verificar lock e digests, auditoria, build e probes de HTTP, login e UID com saídas do Ubuntu. GATE 2 permanece IN_PROGRESS."
+      },
+      "status_note": "Fingerprint anterior ao delta de EV-2-IMAGE-DIGEST-PIN. Resultados originais preservados como histórico."
+    },
+    {
+      "evidence_id": "EV-2-RUNTIME-CONSOLIDACAO",
+      "artifact_ref": "uv.lock",
+      "input_fingerprint": "77563e9dcfd25c82b9006ce7463fc5185ab41bf585a74caefc8c28f3d7d7c7e7",
+      "command": "git diff; uv --no-cache --offline lock --check; uv --no-cache --offline sync --locked --all-groups --python 3.12.16 --check --no-build; uv --no-cache --offline pip check --python .venv/bin/python; .venv/bin/python --version; .venv/bin/python -m pytest -p no:cacheprovider; .venv/bin/ruff check --no-cache .; .venv/bin/ruff format --check --no-cache .; .venv/bin/python infrastructure/smoke.py; docker info; uv --no-cache --offline export --locked --all-groups --no-emit-project --no-hashes; pip-audit --no-deps --disable-pip",
+      "environment": "Sandbox Linux x86_64, uv 0.13.10, .venv com Python 3.12.16",
+      "timestamp": "2026-11-30T17:41:09.731382+00:00",
+      "dependencies": [
+        "uv.lock",
+        "pyproject.toml",
+        "Dockerfile",
+        "compose.yaml",
+        "app/main.py",
+        "infrastructure/jupyter_config.py",
+        "infrastructure/smoke.py",
+        "tests/test_infrastructure.py",
+        "docs/engineering-standards/ENG-catalog.yaml"
+      ],
+      "status": "STALE",
+      "result": {
+        "baseline_ref": "EV-2-INFRA-COMPLETUDE",
+        "provenance": {
+          "direct": "Execução do agente em sandbox sobre a .venv existente, incluindo verificação offline de consistência do lock.",
+          "human_output": "Saídas do terminal Ubuntu mencionadas no pedido indisponíveis nesta sessão.",
+          "static": "Diff das referências de imagem em Dockerfile e Compose.",
+          "historical": "EV-2-UBUNTU-HUMANO confirma disponibilidade reportada. EV-2-INFRA-COMPLETUDE preserva os resultados anteriores."
+        },
+        "input_hashes": {
+          "uv.lock": "06f7d4cfc997fed93cc3655b049944750c378da41de08634fa94d429bf2ed18b",
+          "pyproject.toml": "450d8363f72cf4ef409ccb16fee880f169dc9573b3c58f7d47ee430671c72241",
+          "Dockerfile": "3ea0068deb4c490fda447a59424a21c51cddd3ff6f850e46a508056a95d77daf",
+          "compose.yaml": "df450e969136f144bdfc7420b49de82f44917d638eae6b27efc9938bb28bcd4e",
+          "app/main.py": "29a08eff2e6287e4f9221e07823284ec420afb741f82da9a5da74abf555c735e",
+          "infrastructure/jupyter_config.py": "dd41ae2ef873b0d0c9077321b88bc63f89b9ff3893455bb98986f66210a87bde",
+          "infrastructure/smoke.py": "6fa16834c072e38564f148be9a307a6ab0a035b29ea6f0759fabf955bc7c404e",
+          "tests/test_infrastructure.py": "f876ba41b8dc88d57f5243492f16d09de1c370b6a6fa7028aaa15b5f5e3cdbaf",
+          "docs/engineering-standards/ENG-catalog.yaml": "1c04e106ee15da5f90ebd8f617bb6075579d5034723751cb75af696246a4ee8c"
+        },
+        "checks": {
+          "INF-001": {
+            "status": "PASS",
+            "detail": ".venv/bin/python --version retornou Python 3.12.16."
+          },
+          "INF-002": {
+            "status": "PASS",
+            "detail": "uv sync --locked --all-groups --check --no-build, offline com Python 3.12.16, conferiu 114 pacotes e indicou ambiente sincronizado. uv pip check confirmou compatibilidade."
+          },
+          "INF-003": {
+            "status": "PASS",
+            "detail": "uv --no-cache --offline lock --check resolveu 118 pacotes e retornou 0."
+          },
+          "INF-004": {
+            "status": "BLOCKED",
+            "detail": "Inspeção estática do diff: Dockerfile e Compose usam tags por padrão. Faltam digests verificados dos registries."
+          },
+          "INF-006": {
+            "status": "BLOCKED",
+            "detail": "docker info retornou permissão negada no socket. Faltam logs dos builds e smoke no contêiner."
+          },
+          "INF-007": {
+            "status": "BLOCKED",
+            "detail": "Smoke direto no host passou com Streamlit 1.52.2 em modo bare. Falta sondagem HTTP do serviço Docker."
+          },
+          "INF-008": {
+            "status": "BLOCKED",
+            "detail": "Lab no Docker depende de acesso ao daemon ou saídas do Ubuntu. Faltam inicialização e abertura de notebook verificadas."
+          },
+          "INF-009": {
+            "status": "BLOCKED",
+            "detail": "Faltam publicação efetiva em loopback, bloqueio da API sem sessão e login do Lab no Docker."
+          },
+          "INF-010": {
+            "status": "BLOCKED",
+            "detail": "Faltam UIDs efetivos dos serviços App e Lab."
+          },
+          "INF-011": {
+            "status": "PASS",
+            "detail": "pytest 9.2.0 no Python 3.12.16: 2 testes passaram."
+          },
+          "INF-012": {
+            "status": "PASS",
+            "detail": "Ruff 0.17.6: lint passou e os 13 arquivos estavam formatados."
+          },
+          "INF-014": {
+            "status": "BLOCKED",
+            "detail": "pip-audit 2.10.1 recebeu o export de todos os grupos, mas abortou por falha de DNS de pypi.org (exit 1). Controles em contêiner ainda pendentes para ENG-SEC-001 e FND-1C-04."
+          }
+        },
+        "dependency_audit_status": "BLOCKED",
+        "finding_ref": "FND-1C-04",
+        "finding_status": "PENDING",
+        "handoff": "Obter digests dos registries, auditoria completa e saídas do Docker no Ubuntu autorizado. Vincular as saídas ao checkout e encaminhar a matriz consolidada a QA independente."
+      },
+      "status_note": "Fingerprint anterior ao delta de EV-2-IMAGE-DIGEST-PIN. Resultados originais preservados como histórico."
+    },
+    {
+      "evidence_id": "EV-2-IMAGE-DIGEST-PIN",
+      "artifact_ref": "Dockerfile",
+      "input_fingerprint": "1da9c77b212b72fedcf30db0225b42259ce03220d248db9821e0d1c83ccedeef",
+      "command": "git diff --check; docker compose --env-file /dev/null --profile lab --profile test config --quiet; docker compose --env-file /dev/null --profile lab --profile test config --format json; diff -u contra snapshot pré-edição; asserções Python sobre referências, defaults, overrides e controles estáticos do Lab",
+      "environment": "Sandbox Linux, Docker Compose v5.8.0, sem leitura do .env em todas as chamadas",
+      "timestamp": "2026-11-30T17:51:21.134959+00:00",
+      "dependencies": [
+        "Dockerfile",
+        "compose.yaml",
+        "infrastructure/jupyter_config.py"
+      ],
+      "status": "STALE",
+      "result": {
+        "provenance": "Digests de índices OCI multiplataforma fornecidos pela pessoa responsável em GATE 2 — PIN DOCKER IMAGE DIGESTS, obtidos com docker buildx imagetools inspect no terminal Ubuntu autorizado.",
+        "image_refs": {
+          "PYTHON_IMAGE": "python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+          "UV_IMAGE": "ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f"
+        },
+        "input_hashes": {
+          "Dockerfile": "b78bc6262b8958ee12bd01e0b47d446f0aed36165ccc29ba1814db7ae5e79480",
+          "compose.yaml": "6a594f837caf7f08db910e7790a72043edb07fce711305398eae8722bd702a19",
+          "infrastructure/jupyter_config.py": "dd41ae2ef873b0d0c9077321b88bc63f89b9ff3893455bb98986f66210a87bde"
+        },
+        "checks": {
+          "INF-004": {
+            "status": "PASS",
+            "detail": "Pin confirmado estaticamente no Dockerfile e no Compose para App e Lab. Variáveis ausentes ou vazias mantêm os digests. Overrides sintéticos explícitos foram resolvidos."
+          },
+          "INF-005": {
+            "status": "PASS",
+            "detail": "Compose config --quiet passou com profiles lab e test. O modelo resolvido preserva loopback 8888, volume notebooks e rootfs somente leitura. O delta preserva UID/GID 10001, Argon2 e senha obrigatória."
+          }
+        },
+        "invalidated_composite_refs": [
+          "EV-2-UBUNTU-HUMANO",
+          "EV-2-INFRA-COMPLETUDE",
+          "EV-2-RUNTIME-CONSOLIDACAO"
+        ],
+        "retained_partial_evidence": {
+          "source": "EV-2-RUNTIME-CONSOLIDACAO",
+          "checks": [
+            "INF-001",
+            "INF-002",
+            "INF-003",
+            "INF-011",
+            "INF-012"
+          ],
+          "unchanged_input_hashes": {
+            "uv.lock": "06f7d4cfc997fed93cc3655b049944750c378da41de08634fa94d429bf2ed18b",
+            "pyproject.toml": "450d8363f72cf4ef409ccb16fee880f169dc9573b3c58f7d47ee430671c72241",
+            "app/main.py": "29a08eff2e6287e4f9221e07823284ec420afb741f82da9a5da74abf555c735e",
+            "infrastructure/jupyter_config.py": "dd41ae2ef873b0d0c9077321b88bc63f89b9ff3893455bb98986f66210a87bde",
+            "infrastructure/smoke.py": "6fa16834c072e38564f148be9a307a6ab0a035b29ea6f0759fabf955bc7c404e",
+            "tests/test_infrastructure.py": "f876ba41b8dc88d57f5243492f16d09de1c370b6a6fa7028aaa15b5f5e3cdbaf",
+            "docs/engineering-standards/ENG-catalog.yaml": "1c04e106ee15da5f90ebd8f617bb6075579d5034723751cb75af696246a4ee8c"
+          }
+        },
+        "operational_validation": "PENDING. Builds, smoke em contêiner, sondagens App/Lab, login, portas publicadas, UIDs efetivos e auditoria completa aguardam evidências."
+      },
+      "status_note": "As verificações estáticas de Docker e Compose continuam válidas. Os resultados parciais dependentes do manifesto anterior são históricos. O hash da configuração do Lab mudou. INF-004/005 revalidados estaticamente em EV-2-FINAL-REMEDIATION."
+    },
+    {
+      "evidence_id": "EV-2-UBUNTU-PRE-REMEDIACAO",
+      "artifact_ref": "uv.lock",
+      "input_fingerprint": "79c1732d436ec359171f2b7606dd3e329a842d446c9947d9e1b769210942e701",
+      "command": "Build APP/LAB, smoke, verificações de Python, health, UID/GID e porta APP e auditoria pip-audit 2.10.1, conforme relato humano",
+      "environment": "Ubuntu autorizado, conforme relato humano",
+      "timestamp": "2026-11-30T18:00:56.660147+00:00",
+      "dependencies": [
+        "Dockerfile",
+        "compose.yaml",
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "status": "STALE",
+      "result": {
+        "input_hashes": {
+          "Dockerfile": "b78bc6262b8958ee12bd01e0b47d446f0aed36165ccc29ba1814db7ae5e79480",
+          "compose.yaml": "6a594f837caf7f08db910e7790a72043edb07fce711305398eae8722bd702a19",
+          "pyproject.toml": "450d8363f72cf4ef409ccb16fee880f169dc9573b3c58f7d47ee430671c72241",
+          "uv.lock": "06f7d4cfc997fed93cc3655b049944750c378da41de08634fa94d429bf2ed18b"
+        },
+        "provenance": "Mensagem humana GATE 2 — DEPENDENCY SECURITY REMEDIATION. Registro das saídas resumidas reportadas. Logs brutos, IDs individuais e hashes medidos no Ubuntu não foram fornecidos. Fingerprint vinculado localmente pela configuração anterior e pelas versões reportadas.",
+        "scope": "Histórico pré-remediação",
+        "build": "APP e LAB concluídos com os digests fixados de Python e uv",
+        "smoke": "Aprovado",
+        "app": {
+          "python": "3.12.16",
+          "streamlit_health": "ok",
+          "uid_gid": "10001:10001",
+          "published_port": "127.0.0.1:8501"
+        },
+        "audit": {
+          "tool_version": "2.10.1",
+          "reported_occurrences": 48,
+          "includes_duplicates": true,
+          "affected_versions": {
+            "pillow": "12.3.0",
+            "pyarrow": "22.0.0",
+            "streamlit": "1.52.2"
+          },
+          "suggested_versions": {
+            "pillow": "13.0.0",
+            "pyarrow": "23.0.1",
+            "streamlit": "1.54.0"
+          }
+        }
+      },
+      "status_note": "Registro histórico. A configuração autorizada em EV-2-DEPENDENCY-RESOLUTION substitui o manifesto de referência."
+    },
+    {
+      "evidence_id": "EV-2-DEPENDENCY-REMEDIATION",
+      "artifact_ref": "uv.lock",
+      "input_fingerprint": "5cb71ba6c15df3fa044e5d045483f27dab0cca5bd9c09a251145b5b3180f34c3",
+      "command": "Inspeção pyproject/lock e metadados PyPI; uv --offline --no-cache lock --check; resolução uv offline em cópia temporária; Ruff lint/formato; git diff --check",
+      "environment": "Sandbox Linux, uv 0.13.10 e Python 3.12.16",
+      "timestamp": "2026-11-30T18:00:56.660147+00:00",
+      "dependencies": [
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "status": "STALE",
+      "result": {
+        "input_hashes": {
+          "pyproject.toml": "450d8363f72cf4ef409ccb16fee880f169dc9573b3c58f7d47ee430671c72241",
+          "uv.lock": "06f7d4cfc997fed93cc3655b049944750c378da41de08634fa94d429bf2ed18b"
+        },
+        "roles": {
+          "OPS": "Evidências e auditoria",
+          "DEV": "Restrições de dependências",
+          "ARCH": "Análise do conflito de compatibilidade de Pillow",
+          "QA": "Reservado para revisão independente"
+        },
+        "selected_candidate": {
+          "pyarrow": "23.0.1",
+          "streamlit": "1.66.1",
+          "pillow": "13.0.0"
+        },
+        "conflict": "Streamlit 1.54.0 exige Pillow <13. A primeira versão estável verificada com Pillow <14 é 1.66.1, que admite PyArrow >=10.0.1,<27 exceto 25.0.0.",
+        "sources": [
+          "https://pypi.org/pypi/streamlit/1.54.0/json",
+          "https://pypi.org/pypi/streamlit/1.66.0/json",
+          "https://pypi.org/pypi/streamlit/1.66.1/json",
+          "https://pypi.org/pypi/pillow/13.0.0/json",
+          "https://pypi.org/pypi/pyarrow/23.0.1/json"
+        ],
+        "blocked": "PyPI indisponível por DNS. Cache padrão somente leitura. Resolução com cache temporário sem metadados suficientes. Manifesto e lock mantidos em par até resolução real.",
+        "baseline_checks": "uv lock --check offline passou com 118 pacotes. Ruff lint e formato passaram sobre o checkout atual. git diff --check passou.",
+        "finding_ref": "FND-1C-04",
+        "finding_status": "PENDING",
+        "handoff": "infrastructure/README.md#remediação-direcionada-de-dependências"
+      },
+      "status_note": "Registro histórico. A configuração autorizada em EV-2-DEPENDENCY-RESOLUTION substitui o manifesto de referência."
+    },
+    {
+      "evidence_id": "EV-2-DEPENDENCY-RESOLUTION",
+      "artifact_ref": "pyproject.toml",
+      "input_fingerprint": "3dfe03a26b01bd6dd445a5df5919df52f9ceacb71ab4a4fda93ecf2e015e48f7",
+      "command": "Dry-run no Ubuntu conforme relato humano. Sandbox: uv --no-cache lock --python 3.12.16, uv --offline --no-cache lock --check --python 3.12.16, Pytest, Ruff lint e formato, git diff --check.",
+      "environment": "Ubuntu autorizado (relato humano) e sandbox Linux, uv 0.13.10 e Python 3.12.16.",
+      "timestamp": "2026-11-30T18:05:59.024082+00:00",
+      "dependencies": [
+        "pyproject.toml",
+        "uv.lock"
+      ],
+      "status": "STALE",
+      "result": {
+        "input_hashes": {
+          "pyproject.toml": "ea432bd2794f2135950d81e81d263736f5e5aa032eea2ce8ea3a1e6ea1bef086",
+          "uv.lock": "06f7d4cfc997fed93cc3655b049944750c378da41de08634fa94d429bf2ed18b"
+        },
+        "decision": "Autorização humana para aplicar PyArrow 23.0.1 e Streamlit 1.67.0, mantendo Python, Pandas, Plotly e os grupos dev e lab. Pillow 13.0.0 fixado por constraint transitiva.",
+        "selected_versions": {
+          "python": "3.12",
+          "pandas": "2.3.3",
+          "plotly": "6.5.0",
+          "pyarrow": "23.0.1",
+          "streamlit": "1.67.0",
+          "pillow": "13.0.0"
+        },
+        "human_dry_run": "36 pacotes em 311 ms. Seleção de Streamlit 1.67.0 resolveu o conflito reportado entre Streamlit 1.54.0 e Pillow 13.0.0. Escopo de todos os grupos e auditoria seguem pendentes.",
+        "sandbox": "Resolução real abortou por DNS do PyPI. Checagem offline também abortou por falta de metadados no cache. Lock anterior preservado. Python 3.12.16, 2 testes aprovados e Ruff lint/formato aprovados no ambiente anterior.",
+        "finding_ref": "FND-1C-04",
+        "finding_status": "PENDING",
+        "handoff": "infrastructure/README.md#remediação-direcionada-de-dependências"
+      },
+      "status_note": "Dry-run e bloqueio DNS são históricos. Novo uv.lock e resultados reportados em EV-2-FINAL-CONSOLIDATION."
+    },
+    {
+      "evidence_id": "EV-2-FINAL-CONSOLIDATION",
+      "artifact_ref": "uv.lock",
+      "input_fingerprint": "f9f9175f8854b069043bf386b1f58e39459d8971045aaac25fe23d90fced1084",
+      "command": "Agente: Git status/diff/ls-files/check-ignore; leitura TOML; SHA-256; make -n; busca limitada por padrões de segredo. Ubuntu: resultados de uv, Pytest, Ruff, pip-audit e Docker reportados pela pessoa responsável.",
+      "environment": "Checkout local em main, HEAD 21abea5. Execução operacional reportada do Ubuntu autorizado com Python 3.12.16.",
+      "timestamp": "2026-11-30T18:25:13.212469+00:00",
+      "dependencies": [
+        ".dockerignore",
+        ".env.example",
+        ".gitignore",
+        "Dockerfile",
+        "Makefile",
+        "README.md",
+        "app/main.py",
+        "compose.yaml",
+        "docs/architecture/overview.md",
+        "docs/engineering-standards/ENG-catalog.yaml",
+        "docs/project/backlog.md",
+        "docs/project/requirements.md",
+        "infrastructure/README.md",
+        "infrastructure/jupyter_config.py",
+        "infrastructure/smoke.py",
+        "pyproject.toml",
+        "tests/test_infrastructure.py",
+        "uv.lock"
+      ],
+      "status": "STALE",
+      "status_note": "Registro da consolidação com resultados parciais. Fingerprint SHA-256 da lista ordenada no formato sha256sum. Vínculo local por versões e artefatos, com correspondência ao Ubuntu a verificar. Snapshot anterior à correção Argon2id. Resultados parciais elegíveis referenciados em EV-2-FINAL-REMEDIATION.",
+      "result": {
+        "input_hashes": {
+          ".dockerignore": "f303e823f78c2e2305d698f831fc301982137301c76cb3fec63680ec77bf8a9b",
+          ".env.example": "adab4a07fffa56ec8ccb6ea1d5786ff1e8cbe3e8f8d21b66ab000d238efea306",
+          ".gitignore": "ae70b5fc03583b635196d126079857e2c899b9da4319d7d2d9ee33e577956e1a",
+          "Dockerfile": "b78bc6262b8958ee12bd01e0b47d446f0aed36165ccc29ba1814db7ae5e79480",
+          "Makefile": "4bc2753662d4aabaa5e9f1725c050920278a979b80e3a12a20effad92fa180cb",
+          "README.md": "693a42ed3c0fd4d7fdeb5c4924e221889540c99f789910f9cd6902e89d1a1175",
+          "app/main.py": "29a08eff2e6287e4f9221e07823284ec420afb741f82da9a5da74abf555c735e",
+          "compose.yaml": "6a594f837caf7f08db910e7790a72043edb07fce711305398eae8722bd702a19",
+          "docs/architecture/overview.md": "5fd0fa70eed619e183a0b463129360310cebec2899550fb148de7df505636899",
+          "docs/engineering-standards/ENG-catalog.yaml": "1c04e106ee15da5f90ebd8f617bb6075579d5034723751cb75af696246a4ee8c",
+          "docs/project/backlog.md": "a69222c8652cdf9e3e08cf3654b33846ece47e6d9d43eb0ab6a960ff79d6271b",
+          "docs/project/requirements.md": "b3da790509f815829a24f912333c4c1ac5cecf804ddd65854dc3506b14c673b0",
+          "infrastructure/README.md": "82c51f71e8fcd3cfd79d988132c6b365f499d734a2205c45d4f9e28ac9e2096f",
+          "infrastructure/jupyter_config.py": "dd41ae2ef873b0d0c9077321b88bc63f89b9ff3893455bb98986f66210a87bde",
+          "infrastructure/smoke.py": "6fa16834c072e38564f148be9a307a6ab0a035b29ea6f0759fabf955bc7c404e",
+          "pyproject.toml": "ea432bd2794f2135950d81e81d263736f5e5aa032eea2ce8ea3a1e6ea1bef086",
+          "tests/test_infrastructure.py": "f876ba41b8dc88d57f5243492f16d09de1c370b6a6fa7028aaa15b5f5e3cdbaf",
+          "uv.lock": "4ead83d728651c5b01637663acd7b9de659c98c918bfca4f12adabb44b92184c"
+        },
+        "checks": {
+          "INF-001": {
+            "status": "PASS",
+            "detail": "Humano: Python 3.12.16."
+          },
+          "INF-002": {
+            "status": "PASS",
+            "detail": "Humano: uv sync --locked passou. Manifesto e lock locais preservam dev e lab."
+          },
+          "INF-003": {
+            "status": "PASS",
+            "detail": "Humano: uv lock --check passou. Lock local tem 116 entradas e versões correspondentes."
+          },
+          "INF-004": {
+            "status": "PASS",
+            "detail": "Humano: imagens fixadas por digest. Hashes dos três insumos de EV-2-IMAGE-DIGEST-PIN conferidos."
+          },
+          "INF-005": {
+            "status": "PASS",
+            "detail": "Evidência estática EV-2-IMAGE-DIGEST-PIN reutilizada para os perfis lab e test."
+          },
+          "INF-006": {
+            "status": "PASS",
+            "detail": "Humano: builds APP/LAB e smoke passaram. Smoke confirmou dependências atualizadas."
+          },
+          "INF-007": {
+            "status": "PASS",
+            "detail": "Humano: APP Running e health HTTP ok."
+          },
+          "INF-008": {
+            "status": "BLOCKED",
+            "detail": "Humano: LAB Running. Execução e persistência de notebook pendem."
+          },
+          "INF-009": {
+            "status": "BLOCKED",
+            "detail": "Humano: APP 127.0.0.1:8501 e LAB 127.0.0.1:8888. Hash Argon2id recebido corretamente e inicialização com hash inválido recusada. Login positivo e negativo pendentes. QA verifica API sem sessão."
+          },
+          "INF-010": {
+            "status": "PASS",
+            "detail": "Humano: UID/GID APP e LAB 10001:10001."
+          },
+          "INF-011": {
+            "status": "PASS",
+            "detail": "Humano: Pytest 2/2."
+          },
+          "INF-012": {
+            "status": "PASS",
+            "detail": "Humano: Ruff lint e formato, 13 arquivos."
+          },
+          "INF-013": {
+            "status": "PASS",
+            "detail": "Agente: make -n passou nos dez alvos. Resultados operacionais correlatos em INF-006/011/012."
+          },
+          "INF-014": {
+            "status": "BLOCKED",
+            "detail": "Humano: pip-audit 2.10.1 sem vulnerabilidades conhecidas. Escopo e controles restantes do Lab aguardam QA para ENG-SEC-001 e FND-1C-04."
+          },
+          "INF-015": {
+            "status": "PASS",
+            "detail": "Agente: template com valores vazios, nenhum arquivo ignorado rastreado e nenhum padrão de chave privada ou token AWS/GitHub/Slack nos arquivos de reprodução revisados."
+          },
+          "INF-016": {
+            "status": "PASS",
+            "detail": "Agente: exclusões Git de .env, dados, credenciais e venv e allowlist Docker conferidas."
+          },
+          "INF-017": {
+            "status": "PASS",
+            "detail": "Agente: arquitetura sem delta frente a HEAD."
+          },
+          "INF-018": {
+            "status": "PASS",
+            "detail": "Agente: requisitos de aceite sem delta frente a HEAD."
+          },
+          "INF-019": {
+            "status": "PASS",
+            "detail": "Agente: políticas, padrões ENG e validador sem delta. Estado e backlog atualizados."
+          },
+          "INF-020": {
+            "status": "PASS",
+            "detail": "Agente: README e guia cobrem reprodução e verificações. Backlog contextualiza a auditoria histórica do guia."
+          }
+        },
+        "versions": {
+          "python": "3.12.16",
+          "pandas": "2.3.3",
+          "pillow": "13.0.0",
+          "pyarrow": "23.0.1",
+          "plotly": "6.5.0",
+          "streamlit": "1.67.0"
+        },
+        "git": {
+          "diff_check": "PASS",
+          "staged": [],
+          "identified_for_inclusion": [
+            ".env.example",
+            "Makefile",
+            "README.md",
+            "app/main.py",
+            "infrastructure/jupyter_config.py",
+            "pyproject.toml",
+            "tests/test_infrastructure.py",
+            "uv.lock"
+          ],
+          "tracked_removal": "requirements.txt",
+          "env": "Ignorado, fora do índice e sem leitura de conteúdo."
+        },
+        "audit": {
+          "previous_ref": "EV-2-UBUNTU-PRE-REMEDIACAO",
+          "previous_occurrences": 48,
+          "tool": "pip-audit 2.10.1",
+          "reported_output": "No known vulnerabilities found.",
+          "limitations": "Relato resumido. Comando exato, export, saídas brutas, IDs e hashes medidos no Ubuntu indisponíveis. O resultado cobre apenas os pacotes e a base consultados. Imagens e pacotes de SO ficam fora dessa evidência. Atribuição e proteção do Raw real dependem da ingestão."
+        },
+        "finding_ref": "FND-1C-04",
+        "finding_status": "PENDING",
+        "rule_ref": "ENG-SEC-001",
+        "rule_status": "BLOCKED",
+        "pending_human_evidence": [
+          "Rejeição de senha incorreta",
+          "Autenticação com senha correta",
+          "Execução de notebook",
+          "Persistência de notebook após recriação do contêiner com o mesmo volume"
+        ],
+        "handoff": {
+          "task_id": "T-2",
+          "gate": "2",
+          "source": "OPS",
+          "target": "QA",
+          "status": "NEEDS_REVIEW",
+          "output_refs": [
+            "docs/project/backlog.md#critérios-de-aceite-do-gate-2",
+            "infrastructure/README.md"
+          ],
+          "changed_files": [
+            "docs/project/backlog.md",
+            "docs/governance/runtime/state.yaml",
+            "docs/governance/runtime/evidence-index.yaml",
+            "docs/governance/runtime/context-index.yaml"
+          ],
+          "evidence_refs": [
+            "EV-2-FINAL-CONSOLIDATION",
+            "EV-2-IMAGE-DIGEST-PIN"
+          ],
+          "decisions": [
+            "OPS e ORCH atuaram em sequência com um único escritor para reconciliar registros interdependentes. Governança e evidências foram o escopo de escrita. QA realiza a revisão independente."
+          ],
+          "blockers": [
+            "Rejeição de senha incorreta",
+            "Autenticação com senha correta",
+            "Execução de notebook",
+            "Persistência de notebook após recriação do contêiner com o mesmo volume",
+            "Revisão do escopo de auditoria e do acesso à API sem sessão"
+          ],
+          "next_action": "Conferir os hashes com o checkout do Ubuntu, o escopo do pip-audit contra o export do lock com dev e lab e a resposta da API do Lab sem sessão. Revisar as quatro evidências humanas pendentes e emitir parecer independente para decisão humana."
+        }
+      }
+    },
+    {
+      "evidence_id": "EV-2-FINAL-REMEDIATION",
+      "artifact_ref": "infrastructure/validate_gate2.py",
+      "input_fingerprint": "d6b32ee2176f7d0a0704d440e8e3308a1045897c18f436216c94d7f26f2cb19d",
+      "command": "Git status/diff/check-ignore/ls-files, SHA-256, uv lock --check --offline, uv export --offline, Compose config isolado, Pytest e Ruff direcionados, CLI local sem hash.",
+      "environment": "Sandbox Linux, HEAD 21abea5, Python 3.12.16, uv 0.13.10 e Compose 5.8.0. Socket Docker negado. Teste HTTP local bloqueado na abertura de socket (PermissionError). Ubuntu autorizado como origem de resultados humanos anteriores.",
+      "timestamp": "2026-11-30T18:34:07.645967+00:00",
+      "dependencies": [
+        ".dockerignore",
+        ".env.example",
+        ".gitignore",
+        "Dockerfile",
+        "Makefile",
+        "README.md",
+        "app/main.py",
+        "compose.yaml",
+        "docs/architecture/overview.md",
+        "docs/engineering-standards/ENG-catalog.yaml",
+        "docs/project/backlog.md",
+        "docs/project/requirements.md",
+        "infrastructure/README.md",
+        "infrastructure/jupyter_config.py",
+        "infrastructure/smoke.py",
+        "infrastructure/validate_gate2.py",
+        "pyproject.toml",
+        "tests/test_infrastructure.py",
+        "uv.lock"
+      ],
+      "status": "STALE",
+      "status_note": "Snapshot composto histórico após a atualização do backlog e a reconciliação operacional em EV-2-OPERATIONAL-CLOSURE. As verificações parciais compatíveis e a auditoria reconciliada são reutilizadas; seus insumos técnicos foram conferidos.",
+      "result": {
+        "input_hashes": {
+          ".dockerignore": "f303e823f78c2e2305d698f831fc301982137301c76cb3fec63680ec77bf8a9b",
+          ".env.example": "adab4a07fffa56ec8ccb6ea1d5786ff1e8cbe3e8f8d21b66ab000d238efea306",
+          ".gitignore": "ae70b5fc03583b635196d126079857e2c899b9da4319d7d2d9ee33e577956e1a",
+          "Dockerfile": "b78bc6262b8958ee12bd01e0b47d446f0aed36165ccc29ba1814db7ae5e79480",
+          "Makefile": "4bc2753662d4aabaa5e9f1725c050920278a979b80e3a12a20effad92fa180cb",
+          "README.md": "693a42ed3c0fd4d7fdeb5c4924e221889540c99f789910f9cd6902e89d1a1175",
+          "app/main.py": "29a08eff2e6287e4f9221e07823284ec420afb741f82da9a5da74abf555c735e",
+          "compose.yaml": "6a594f837caf7f08db910e7790a72043edb07fce711305398eae8722bd702a19",
+          "docs/architecture/overview.md": "5fd0fa70eed619e183a0b463129360310cebec2899550fb148de7df505636899",
+          "docs/engineering-standards/ENG-catalog.yaml": "1c04e106ee15da5f90ebd8f617bb6075579d5034723751cb75af696246a4ee8c",
+          "docs/project/backlog.md": "34070fabeb5324538609dc5a3044d82da1e0d027ca0d2f23595ea22c404881d0",
+          "docs/project/requirements.md": "b3da790509f815829a24f912333c4c1ac5cecf804ddd65854dc3506b14c673b0",
+          "infrastructure/README.md": "91f5e7eb25693f37f3b38b0f6556890f639e1e4ab6b6aeba26bd63bd85a68b25",
+          "infrastructure/jupyter_config.py": "214064920507ce5acca3638efcc4724062905e5e821d0a31ada291fcac8ada4f",
+          "infrastructure/smoke.py": "6fa16834c072e38564f148be9a307a6ab0a035b29ea6f0759fabf955bc7c404e",
+          "infrastructure/validate_gate2.py": "a39437414b1036770389c8ee7cded8b6f483b83f06d6b7d712a3c4b14f90f83e",
+          "pyproject.toml": "ea432bd2794f2135950d81e81d263736f5e5aa032eea2ce8ea3a1e6ea1bef086",
+          "tests/test_infrastructure.py": "bc2c997206d7191e04c77c9c323857d15e341b15f2d8d2864f4df6b52bd97bf7",
+          "uv.lock": "4ead83d728651c5b01637663acd7b9de659c98c918bfca4f12adabb44b92184c"
+        },
+        "checks": {
+          "INF-001": {
+            "status": "PASS",
+            "detail": "Python 3.12.16 confirmado.",
+            "source": "Sandbox local",
+            "method": "python --version no ambiente local.",
+            "limitations": "Ambiente local; Ubuntu também reportou a mesma versão.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-002": {
+            "status": "PASS",
+            "detail": "Humano: uv sync --locked passou. Manifesto e lock locais preservam dev e lab.",
+            "source": "EV-2-FINAL-CONSOLIDATION",
+            "method": "Humano: uv sync --locked passou. Manifesto e lock locais preservam dev e lab.",
+            "limitations": "Relato humano do Ubuntu para os insumos equivalentes; sem saída bruta anexada.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-003": {
+            "status": "PASS",
+            "detail": "Lock reproduzível com 116 entradas.",
+            "source": "Sandbox local",
+            "method": "uv lock --check --offline e comparação SHA-256.",
+            "limitations": "Validação offline do lock atual.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-004": {
+            "status": "PASS",
+            "detail": "Referências Python e uv fixadas por digest.",
+            "source": "Sandbox local",
+            "method": "Compose config JSON, revisão de Dockerfile e hashes; digests originários de inspeção OCI reportada no Ubuntu.",
+            "limitations": "Verifica pins e identidade esperada; sem auditoria de imagens.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-005": {
+            "status": "PASS",
+            "detail": "Profiles APP/LAB/SMOKE e controles estáticos revalidados.",
+            "source": "Sandbox local",
+            "method": "Compose config --quiet e JSON com env-file /dev/null.",
+            "limitations": "Modelo resolvido; execução Docker pendente.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-006": {
+            "status": "BLOCKED",
+            "detail": "Build e smoke do APP reaproveitados. Build LAB anterior ficou histórico após alteração da configuração.",
+            "source": "EV-2-FINAL-CONSOLIDATION e sandbox local",
+            "method": "Relato anterior e revisão do delta do contexto de build.",
+            "limitations": "Rebuild do alvo Lab exige daemon Docker autorizado.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-007": {
+            "status": "PASS",
+            "detail": "Humano: APP Running e health HTTP ok.",
+            "source": "EV-2-FINAL-CONSOLIDATION",
+            "method": "Humano: APP Running e health HTTP ok.",
+            "limitations": "Relato humano do Ubuntu para os insumos equivalentes; sem saída bruta anexada.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-008": {
+            "status": "BLOCKED",
+            "detail": "LAB Running histórico. Kernel, imports, escrita e persistência do snapshot atual pendentes.",
+            "source": "Sandbox local",
+            "method": "Roteiro sintético preparado; daemon Docker e abertura de socket Jupyter no host bloqueados.",
+            "limitations": "Execução operacional não observada após alteração.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-009": {
+            "status": "BLOCKED",
+            "detail": "Argon2id válido, senha obrigatória e ausência/má formação fail-closed validadas em configuração.",
+            "source": "Sandbox local",
+            "method": "Regressão Pytest, CLI local com hash ausente e Compose estático para loopback.",
+            "limitations": "Login positivo/negativo, API/UI sem sessão e publicação Docker no snapshot atual aguardam Ubuntu.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-010": {
+            "status": "PASS",
+            "detail": "UID/GID 10001:10001 reportado para APP e LAB. USER preservado no Dockerfile.",
+            "source": "EV-2-FINAL-CONSOLIDATION e sandbox local",
+            "method": "id no Ubuntu e comparação do Dockerfile.",
+            "limitations": "Identidade configurada preservada; roteiro reconfirma em execução com o novo Lab.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-011": {
+            "status": "PASS",
+            "detail": "2 testes inalterados passaram no Ubuntu; regressão Argon2id passou localmente (1/1).",
+            "source": "EV-2-FINAL-CONSOLIDATION e sandbox local",
+            "method": "Comparação incremental dos testes e Pytest direcionado.",
+            "limitations": "Teste de configuração executado com dependências Lab instaladas.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-012": {
+            "status": "PASS",
+            "detail": "Ruff lint e formato passaram nos 3 arquivos afetados.",
+            "source": "EV-2-FINAL-CONSOLIDATION e sandbox local",
+            "method": "Ruff direcionado e reaproveitamento do escopo inalterado.",
+            "limitations": "Suíte integral preservada pelo resultado anterior.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-013": {
+            "status": "PASS",
+            "detail": "Agente: make -n passou nos dez alvos. Resultados operacionais correlatos em INF-006/011/012.",
+            "source": "EV-2-FINAL-CONSOLIDATION",
+            "method": "Agente: make -n passou nos dez alvos. Resultados operacionais correlatos em INF-006/011/012.",
+            "limitations": "Escopo delimitado ao procedimento registrado.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-014": {
+            "status": "BLOCKED",
+            "detail": "Auditoria Python reaproveitada; controles estáticos e exclusão de .env confirmados.",
+            "source": "Auditoria humana Ubuntu e verificações locais",
+            "method": "Comparação do export offline e SHA-256; Compose config e git check-ignore/ls-files.",
+            "limitations": "Controles efetivos APP/LAB pendentes; sem análise de vulnerabilidades de imagens/SO. Raw oficial, licença e atribuição dependem da ingestão.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-015": {
+            "status": "PASS",
+            "detail": "Agente: template com valores vazios, nenhum arquivo ignorado rastreado e nenhum padrão de chave privada ou token AWS/GitHub/Slack nos arquivos de reprodução revisados.",
+            "source": "EV-2-FINAL-CONSOLIDATION",
+            "method": "Agente: template com valores vazios, nenhum arquivo ignorado rastreado e nenhum padrão de chave privada ou token AWS/GitHub/Slack nos arquivos de reprodução revisados.",
+            "limitations": "Escopo delimitado ao procedimento registrado.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-016": {
+            "status": "PASS",
+            "detail": "Agente: exclusões Git de .env, dados, credenciais e venv e allowlist Docker conferidas.",
+            "source": "EV-2-FINAL-CONSOLIDATION",
+            "method": "Agente: exclusões Git de .env, dados, credenciais e venv e allowlist Docker conferidas.",
+            "limitations": "Escopo delimitado ao procedimento registrado.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-017": {
+            "status": "PASS",
+            "detail": "Agente: arquitetura sem delta frente a HEAD.",
+            "source": "EV-2-FINAL-CONSOLIDATION",
+            "method": "Agente: arquitetura sem delta frente a HEAD.",
+            "limitations": "Escopo delimitado ao procedimento registrado.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-018": {
+            "status": "PASS",
+            "detail": "Agente: requisitos de aceite sem delta frente a HEAD.",
+            "source": "EV-2-FINAL-CONSOLIDATION",
+            "method": "Agente: requisitos de aceite sem delta frente a HEAD.",
+            "limitations": "Escopo delimitado ao procedimento registrado.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-019": {
+            "status": "PASS",
+            "detail": "Agente: políticas, padrões ENG e validador sem delta. Estado e backlog atualizados.",
+            "source": "EV-2-FINAL-CONSOLIDATION",
+            "method": "Agente: políticas, padrões ENG e validador sem delta. Estado e backlog atualizados.",
+            "limitations": "Escopo delimitado ao procedimento registrado.",
+            "fingerprint_ref": "result.input_hashes"
+          },
+          "INF-020": {
+            "status": "PASS",
+            "detail": "Guia e backlog registram reprodução e pendências.",
+            "source": "Sandbox local",
+            "method": "Revisão incremental do guia, comando e referências.",
+            "limitations": "Roteiro operacional aguarda Docker autorizado.",
+            "fingerprint_ref": "result.input_hashes"
+          }
+        },
+        "versions": {
+          "python": "3.12.16",
+          "pandas": "2.3.3",
+          "pillow": "13.0.0",
+          "pyarrow": "23.0.1",
+          "plotly": "6.5.0",
+          "streamlit": "1.67.0"
+        },
+        "git": {
+          "diff_check": "PASS",
+          "staged": [],
+          "identified_for_inclusion": [
+            ".env.example",
+            "Makefile",
+            "README.md",
+            "app/main.py",
+            "infrastructure/jupyter_config.py",
+            "pyproject.toml",
+            "tests/test_infrastructure.py",
+            "uv.lock"
+          ],
+          "tracked_removal": "requirements.txt",
+          "env": "Ignorado, fora do índice e sem leitura de conteúdo.",
+          "additional_validation_file": "infrastructure/validate_gate2.py"
+        },
+        "audit": {
+          "previous_ref": "EV-2-UBUNTU-PRE-REMEDIACAO",
+          "previous_occurrences": 48,
+          "tool": "pip-audit 2.10.1",
+          "reported_output": "No known vulnerabilities found.",
+          "limitations": "Resultado humano reutilizado, sem log bruto ou exit code preservado. Cobertura Python limitada aos marcadores avaliados no Ubuntu e à base consultada. Digests identificam as imagens. Vulnerabilidades de imagens e de pacotes de SO não auditadas. Segurança operacional parcialmente verificada de forma estática.",
+          "command": "uv export --locked --all-groups --all-extras --no-emit-project --format requirements-txt --output-file /tmp/ecommerce-requirements.txt; uvx pip-audit==2.10.1 -r /tmp/ecommerce-requirements.txt",
+          "export_sha256": "bc0e756f23bda1a35b6bbaca12ffd7935dbd5ed782bf38cb29d234182dc37253",
+          "export_body_sha256": "7cedb85276647b4cf8aadf1eb1f2b7ed9e395614c4665ef4fc83d39f9b0ab42a",
+          "export_verification": "O comando informado aparece no cabeçalho do export. Export offline do lock atual coincide byte a byte após excluir duas linhas de cabeçalho. 115 entradas pinadas incluem dev (pytest, ruff) e lab (jupyterlab, ipykernel, nbclient)."
+        },
+        "finding_ref": "FND-1C-04",
+        "finding_status": "PENDING",
+        "rule_ref": "ENG-SEC-001",
+        "rule_status": "BLOCKED",
+        "pending_human_evidence": [
+          "Saída e hashes da validação Docker isolada no Ubuntu autorizado",
+          "Parecer QA independente após revalidação"
+        ],
+        "handoff": {
+          "task_id": "T-2",
+          "gate": "2",
+          "source": "OPS",
+          "target": "QA",
+          "status": "BLOCKED",
+          "output_refs": [
+            "docs/project/backlog.md#critérios-de-aceite-do-gate-2",
+            "infrastructure/README.md"
+          ],
+          "changed_files": [
+            "infrastructure/jupyter_config.py",
+            "infrastructure/validate_gate2.py",
+            "tests/test_infrastructure.py",
+            "infrastructure/README.md",
+            "docs/project/backlog.md",
+            "docs/governance/runtime/context-index.yaml",
+            "docs/governance/runtime/evidence-index.yaml",
+            "docs/governance/runtime/state.yaml"
+          ],
+          "evidence_refs": [
+            "EV-2-FINAL-REMEDIATION",
+            "EV-2-FINAL-CONSOLIDATION"
+          ],
+          "decisions": [
+            "OPS comparou a auditoria, DEV corrigiu e testou Argon2id, ORCH consolidou. QA reservado para sessão independente."
+          ],
+          "blockers": [
+            "INF-006/008/009: rebuild do Lab, autenticação, kernel e persistência após recriação dependem do Docker autorizado.",
+            "INF-014: verificar controles efetivos de APP/LAB no Ubuntu; FND-1C-04 aguarda evidência e QA."
+          ],
+          "next_action": "Executar a validação final isolada no Ubuntu autorizado conforme infrastructure/README.md, registrar saída e fingerprints, e encaminhar a matriz atualizada a QA independente e à decisão humana."
+        },
+        "finding_eligible_for_closure": false,
+        "invalidated_evidence": [
+          "EV-2-FINAL-CONSOLIDATION (snapshot composto; resultados compatíveis reaproveitados)",
+          "EV-2-IMAGE-DIGEST-PIN (snapshot composto; pins e Compose revalidados)",
+          "Build e runtime anteriores do Lab para o snapshot corrigido"
+        ]
+      }
+    },
+    {
+      "evidence_id": "EV-2-OPERATIONAL-CLOSURE",
+      "artifact_ref": "infrastructure/validate_gate2.py",
+      "input_fingerprint": "8fa1b666d075e8b5ecd7a2166633f70dadc2d8d58c944115177f3c5972b9af62",
+      "command": "uv run --locked --group lab python infrastructure/validate_gate2.py",
+      "environment": "Ubuntu autorizado, execução humana reportada. Comparação SHA-256 e leitura dirigida do roteiro por OPS/ORCH no checkout local.",
+      "timestamp": "2026-11-30T18:43:32.081726+00:00",
+      "dependencies": [
+        ".dockerignore",
+        ".env.example",
+        ".gitignore",
+        "Dockerfile",
+        "Makefile",
+        "README.md",
+        "app/main.py",
+        "compose.yaml",
+        "docs/architecture/overview.md",
+        "docs/engineering-standards/ENG-catalog.yaml",
+        "docs/project/backlog.md",
+        "docs/project/requirements.md",
+        "infrastructure/README.md",
+        "infrastructure/jupyter_config.py",
+        "infrastructure/smoke.py",
+        "infrastructure/validate_gate2.py",
+        "pyproject.toml",
+        "tests/test_infrastructure.py",
+        "uv.lock"
+      ],
+      "status": "STALE",
+      "status_note": "Data do registro. Horário da execução, log bruto e código de retorno não informados. SHA-256 da lista ordenada no formato sha256sum. Snapshot histórico preservado e conferido (19/19) antes do delta administrativo no backlog. O fingerprint original cobre o backlog anterior ao aceite. A matriz é citada pelo parecer reportado e pela decisão humana.",
+      "result": {
+        "source": "Relato humano do Ubuntu fornecido na solicitação de fechamento operacional do GATE 2.",
+        "input_hashes": {
+          ".dockerignore": "f303e823f78c2e2305d698f831fc301982137301c76cb3fec63680ec77bf8a9b",
+          ".env.example": "adab4a07fffa56ec8ccb6ea1d5786ff1e8cbe3e8f8d21b66ab000d238efea306",
+          ".gitignore": "ae70b5fc03583b635196d126079857e2c899b9da4319d7d2d9ee33e577956e1a",
+          "Dockerfile": "b78bc6262b8958ee12bd01e0b47d446f0aed36165ccc29ba1814db7ae5e79480",
+          "Makefile": "4bc2753662d4aabaa5e9f1725c050920278a979b80e3a12a20effad92fa180cb",
+          "README.md": "693a42ed3c0fd4d7fdeb5c4924e221889540c99f789910f9cd6902e89d1a1175",
+          "app/main.py": "29a08eff2e6287e4f9221e07823284ec420afb741f82da9a5da74abf555c735e",
+          "compose.yaml": "6a594f837caf7f08db910e7790a72043edb07fce711305398eae8722bd702a19",
+          "docs/architecture/overview.md": "5fd0fa70eed619e183a0b463129360310cebec2899550fb148de7df505636899",
+          "docs/engineering-standards/ENG-catalog.yaml": "1c04e106ee15da5f90ebd8f617bb6075579d5034723751cb75af696246a4ee8c",
+          "docs/project/backlog.md": "14113cc038dd3e978ba4b54b44040022bcbc67d26902ec6a399c111dc40a12f8",
+          "docs/project/requirements.md": "b3da790509f815829a24f912333c4c1ac5cecf804ddd65854dc3506b14c673b0",
+          "infrastructure/README.md": "91f5e7eb25693f37f3b38b0f6556890f639e1e4ab6b6aeba26bd63bd85a68b25",
+          "infrastructure/jupyter_config.py": "214064920507ce5acca3638efcc4724062905e5e821d0a31ada291fcac8ada4f",
+          "infrastructure/smoke.py": "6fa16834c072e38564f148be9a307a6ab0a035b29ea6f0759fabf955bc7c404e",
+          "infrastructure/validate_gate2.py": "a39437414b1036770389c8ee7cded8b6f483b83f06d6b7d712a3c4b14f90f83e",
+          "pyproject.toml": "ea432bd2794f2135950d81e81d263736f5e5aa032eea2ce8ea3a1e6ea1bef086",
+          "tests/test_infrastructure.py": "bc2c997206d7191e04c77c9c323857d15e341b15f2d8d2864f4df6b52bd97bf7",
+          "uv.lock": "4ead83d728651c5b01637663acd7b9de659c98c918bfca4f12adabb44b92184c"
+        },
+        "reported_file_hashes": {
+          "Dockerfile": "b78bc6262b8958ee12bd01e0b47d446f0aed36165ccc29ba1814db7ae5e79480",
+          "compose.yaml": "6a594f837caf7f08db910e7790a72043edb07fce711305398eae8722bd702a19",
+          "pyproject.toml": "ea432bd2794f2135950d81e81d263736f5e5aa032eea2ce8ea3a1e6ea1bef086",
+          "uv.lock": "4ead83d728651c5b01637663acd7b9de659c98c918bfca4f12adabb44b92184c",
+          "infrastructure/jupyter_config.py": "214064920507ce5acca3638efcc4724062905e5e821d0a31ada291fcac8ada4f",
+          "infrastructure/validate_gate2.py": "a39437414b1036770389c8ee7cded8b6f483b83f06d6b7d712a3c4b14f90f83e",
+          "tests/test_infrastructure.py": "bc2c997206d7191e04c77c9c323857d15e341b15f2d8d2864f4df6b52bd97bf7"
+        },
+        "file_fingerprint_match": "7/7",
+        "project": "gate2-2591426d237785ad",
+        "volume": "gate2-2591426d237785ad_notebooks",
+        "reported_notebook_sha256": "4fada4bc79e3a2b5d01bdf473d8ceae80db9f3690b3fc8826d831df9021ab076",
+        "notebook_hash_method": "SHA-256 do JSON de conteúdo da API com chaves ordenadas, obtido antes da recriação. O roteiro compara o conteúdo integral depois; fingerprint reportado, sem artefato local para comparação.",
+        "reported_image_ids": [
+          "ab71bf97129fa696738251448326bb9639a06f204133731c3b948c6ab4de981d",
+          "747d0f0655c9aa5c174ac461306467b20bb505398737d641a6704bc6a6b96648"
+        ],
+        "image_provenance": {
+          "lab": "build lab, com cache permitido, usa o alvo lab que copia a configuração corrigida. up --no-build usa as imagens disponíveis.",
+          "app": "ecommerce-analytics-app:local preexistente. Build e smoke anteriores reutilizados conforme EV-2-FINAL-REMEDIATION.",
+          "mapping": "IDs do par APP/LAB antes da recriação. A saída quiet é sem rótulos e a implementação de referência itera um mapa. Para vincular IDs individuais, é necessária saída preservada com serviço/contêiner e ID do mesmo projeto.",
+          "reference": "https://github.com/docker/compose/blob/v5.8.0/cmd/compose/images.go#L67-L87"
+        },
+        "criteria_counts": {
+          "PASS": 20,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "N/A": 0
+        },
+        "checks": {
+          "INF-001": "PASS",
+          "INF-002": "PASS",
+          "INF-003": "PASS",
+          "INF-004": "PASS",
+          "INF-005": "PASS",
+          "INF-006": "PASS",
+          "INF-007": "PASS",
+          "INF-008": "PASS",
+          "INF-009": "PASS",
+          "INF-010": "PASS",
+          "INF-011": "PASS",
+          "INF-012": "PASS",
+          "INF-013": "PASS",
+          "INF-014": "PASS",
+          "INF-015": "PASS",
+          "INF-016": "PASS",
+          "INF-017": "PASS",
+          "INF-018": "PASS",
+          "INF-019": "PASS",
+          "INF-020": "PASS"
+        },
+        "reconciled_checks": {
+          "INF-006": "Build do alvo Lab reportado no Ubuntu com os insumos corrigidos. Build e smoke do APP reutilizados da remediação, com insumos locais pertinentes conferidos.",
+          "INF-008": "Lab executou kernel Python 3.12 e imports, gravou o notebook sintético, expôs seu conteúdo pela API e preservou o JSON integral após recriar o contêiner com o mesmo volume isolado.",
+          "INF-009": "Argon2id sintético, recusa sem hash, redirecionamento da UI anônima, bloqueio da API anônima, senha incorreta rejeitada e autenticação válida antes e depois da recriação.",
+          "INF-014": "APP e LAB com rootfs somente leitura, cap_drop ALL, portas exclusivamente em loopback, UID/GID 10001:10001, CapEff zero e NoNewPrivs ativo no PID 1. Exclusões e auditoria Python reconciliada reutilizadas."
+        },
+        "reused_evidence": {
+          "ref": "EV-2-FINAL-REMEDIATION",
+          "scope": "16 PASS, build/smoke e health do APP, controles estáticos e auditoria Python reconciliada. Insumos do snapshot anterior conferidos antes da edição documental. INF-019/020 conferidos no delta documental."
+        },
+        "audit": {
+          "ref": "EV-2-FINAL-REMEDIATION / result.audit",
+          "result": "pip-audit 2.10.1: zero vulnerabilidades conhecidas no escopo Python reconciliado. ENG-SEC-001 não exige varredura de imagens/SO, fora da cobertura disponível."
+        },
+        "finding_ref": "FND-1C-04",
+        "finding_status": "PENDING_QA",
+        "finding_eligible_for_closure": true,
+        "handoff": {
+          "task_id": "T-2",
+          "gate": "2",
+          "source": "OPS",
+          "target": "QA",
+          "status": "NEEDS_REVIEW",
+          "output_refs": [
+            "docs/project/backlog.md#critérios-de-aceite-do-gate-2"
+          ],
+          "changed_files": [
+            "docs/project/backlog.md",
+            "docs/governance/runtime/evidence-index.yaml",
+            "docs/governance/runtime/context-index.yaml",
+            "docs/governance/runtime/state.yaml"
+          ],
+          "evidence_refs": [
+            "EV-2-OPERATIONAL-CLOSURE",
+            "EV-2-FINAL-REMEDIATION"
+          ],
+          "decisions": [
+            "ORCH/OPS consolidaram relato humano e evidências compatíveis. Elegibilidade sujeita ao parecer independente."
+          ],
+          "blockers": [],
+          "next_action": "QA independente revisa a matriz e a elegibilidade de FND-1C-04 em EV-2-OPERATIONAL-CLOSURE. Após parecer, aguardar decisão humana sobre o GATE 2."
+        },
+        "administrative_reconciliation": {
+          "responsible": "ORCH",
+          "changed_snapshot_input": "docs/project/backlog.md",
+          "current_backlog_sha256": "1ae4ac406d4962e5cbef1d7e05a5784ab98417da2580a1f102b0e8f702992391",
+          "unchanged_snapshot_inputs": "18/18",
+          "reported_qa_ref": "EV-2-QA-PARECER-FINAL-REPORTADO",
+          "approval_ref": "EV-2-ACEITE-HUMANO-FINAL",
+          "decision_ref": "docs/project/decisions.md#d-006--aceite-humano-final-do-gate-2"
+        }
+      }
+    },
+    {
+      "evidence_id": "EV-2-QA-PARECER-FINAL-REPORTADO",
+      "artifact_ref": "docs/project/decisions.md#d-006--aceite-humano-final-do-gate-2",
+      "input_fingerprint": "f5b27a03c34036b8c1047b648ea502cc6de773d2cb13ec0addc6fcc09074d53c",
+      "command": "Registro do parecer independente reportado na decisão humana.",
+      "environment": "Registro administrativo local por ORCH",
+      "timestamp": "2026-11-30T18:51:52.835807+00:00",
+      "dependencies": [
+        "docs/project/decisions.md"
+      ],
+      "status": "VALID",
+      "result": {
+        "source": "Parecer independente reportado na decisão humana do Prompt 05.6.",
+        "reported_status": "READY_WITH_REMARKS",
+        "reported_counts": {
+          "PASS": 20,
+          "FAIL": 0,
+          "BLOCKED": 0,
+          "N/A": 0
+        },
+        "reported_file_fingerprint_match": "7/7",
+        "reported_snapshot_match": "19/19",
+        "operational_basis_ref": "EV-2-OPERATIONAL-CLOSURE",
+        "validity_scope": "Registro documental do parecer reportado."
+      }
+    },
+    {
+      "evidence_id": "EV-2-ACEITE-HUMANO-FINAL",
+      "artifact_ref": "docs/project/decisions.md#d-006--aceite-humano-final-do-gate-2",
+      "input_fingerprint": "349960528ff304c1e1de8bdfd42200a4284d55390a083f793af90b2423598a73",
+      "command": "Persistência da aprovação humana já concedida.",
+      "environment": "Registro administrativo local por ORCH",
+      "timestamp": "2026-11-30T18:51:52.835807+00:00",
+      "dependencies": [
+        "docs/governance/runtime/state.yaml",
+        "docs/project/backlog.md",
+        "docs/project/decisions.md",
+        "docs/engineering-standards/ENG-catalog.yaml"
+      ],
+      "status": "VALID",
+      "result": {
+        "source": "Decisão humana do Prompt 05.6, confirmada na solicitação de persistência.",
+        "approved_by": "HUMAN",
+        "status": "APPROVED_WITH_REMARKS",
+        "basis_ref": "EV-2-QA-PARECER-FINAL-REPORTADO",
+        "operational_basis_ref": "EV-2-OPERATIONAL-CLOSURE",
+        "finding_ref": "FND-1C-04",
+        "finding_status": "RESOLVED_WITH_REMARKS",
+        "rule_ref": "ENG-SEC-001",
+        "accepted_risks": {
+          "MEDIUM": [
+            "Proveniência humana indireta"
+          ],
+          "LOW": [
+            "IDs sem associação individual APP/LAB",
+            "Ausência de log bruto",
+            "Ausência de código de retorno"
+          ],
+          "INFORMATIONAL": [
+            "Imagens e pacotes do SO fora da auditoria Python"
+          ]
+        },
+        "requirements_forwarded_to_gate_3": [
+          "Licença do dataset",
+          "Atribuição da fonte",
+          "Proteção dos dados Raw",
+          "Imutabilidade dos arquivos originais",
+          "Rastreabilidade da ingestão"
+        ],
+        "next_action": "Aguardar autorização humana para versionamento e início do GATE 3."
       }
     }
   ]

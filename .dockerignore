@@ -1,6 +1,11 @@
 **
 !Dockerfile
-!requirements.txt
+!pyproject.toml
+!uv.lock
+!app/
+app/**
+!app/main.py
 !infrastructure/
 infrastructure/**
 !infrastructure/smoke.py
+!infrastructure/jupyter_config.py

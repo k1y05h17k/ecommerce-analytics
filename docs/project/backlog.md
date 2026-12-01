@@ -44,8 +44,13 @@ Responsável: ARCH. ORCH coordena o gate. Executar documentação e verificaçõ
 
 ## T-2 — Infraestrutura e ambiente
 
-Em execução por OPS após autorização humana registrada em EV-2-ATIVACAO-AUTORIZADA. A [infraestrutura candidata](../../infrastructure/README.md) reúne configuração local, Compose e smoke. A revisão estática passou. A resolução e auditoria das dependências e o smoke em Python 3.12 e Docker dependem de ambiente autorizado com acesso ao índice de pacotes e ao daemon.
+GATE 2 encerrado como APPROVED_WITH_REMARKS por aprovação humana no Prompt 05.6. O parecer independente reportado foi READY_WITH_REMARKS. ORCH registrou o aceite em execução administrativa direta. [D-006](decisions.md#d-006--aceite-humano-final-do-gate-2)
 
 ### Critérios de aceite do GATE 2
 
-- Verificar FND-1C-04 (LOW) e registrar a evidência aplicável ao ambiente para ENG-SEC-001 conforme o [catálogo](../engineering-standards/ENG-catalog.yaml). Consultar a disposição no [índice de evidências](../governance/runtime/evidence-index.yaml).
+- EV-2-OPERATIONAL-CLOSURE consolidou 20 PASS, 0 FAIL, 0 BLOCKED e 0 N/A. O parecer reportou fingerprints 7/7 e snapshot 19/19. [Índice de evidências](../governance/runtime/evidence-index.yaml)
+- INF-006, INF-008, INF-009 e INF-014 foram reconciliados com o relato humano do Ubuntu e os fingerprints locais. O Lab foi reconstruído e o build/smoke do APP foi reaproveitado. Os IDs identificam o par de imagens, com associação individual aceita como ressalva.
+- FND-1C-04 encerrado como RESOLVED_WITH_REMARKS no escopo do GATE 2. A auditoria reconciliada abrangeu dependências Python. [ENG-SEC-001](../engineering-standards/ENG-catalog.yaml)
+- Licença do dataset, atribuição da fonte, proteção dos dados Raw, imutabilidade dos arquivos originais e rastreabilidade da ingestão ficam encaminhadas ao GATE 3.
+
+Aguardar autorização humana para versionamento e início do GATE 3.

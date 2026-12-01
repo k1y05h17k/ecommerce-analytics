@@ -1,5 +1,0 @@
-# Dependências diretas candidatas para CPython 3.12.
-pandas==2.3.3
-pyarrow==22.0.0
-plotly==6.5.0
-streamlit==1.52.2

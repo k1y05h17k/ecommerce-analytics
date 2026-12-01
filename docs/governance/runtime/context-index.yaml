@@ -10,12 +10,12 @@
     },
     {
       "path": "docs/project/decisions.md",
-      "fingerprint": "c7ba026aaed1b183ca2113d76354f9ed44210807838fe87f87ba34d739f6e11b",
+      "fingerprint": "fba0c04d2c2520c1953bea6081bac8e0b43b075baa228135e3ba79ce44f5ee58",
       "summary_ref": "docs/project/decisions.md",
       "dependencies": [
         "docs/project/requirements.md"
       ],
-      "reviewed_at": "2026-11-29T23:06:40.586182+00:00",
+      "reviewed_at": "2026-11-30T18:51:52.835807+00:00",
       "status": "VALID"
     },
     {
@@ -215,26 +215,20 @@
       "dependencies": [
         "docs/project/decisions.md"
       ],
-      "fingerprint": "2f172a7ac59a4c12b6f60954dba35fef0e789996729bab871809a122b492b15a",
-      "reviewed_at": "2026-11-30T17:14:41.987860+00:00",
+      "fingerprint": "1ae4ac406d4962e5cbef1d7e05a5784ab98417da2580a1f102b0e8f702992391",
+      "reviewed_at": "2026-11-30T18:51:52.835807+00:00",
       "status": "VALID"
     },
     {
       "path": "infrastructure/README.md",
-      "fingerprint": "af72b474237c162d115a78638b3acdbcfb3b63c42764556cb6901927d32f23b5",
-      "summary_ref": "infrastructure/README.md",
+      "fingerprint": "91f5e7eb25693f37f3b38b0f6556890f639e1e4ab6b6aeba26bd63bd85a68b25",
+      "summary_ref": "docs/project/backlog.md#critérios-de-aceite-do-gate-2",
       "dependencies": [
-        ".gitignore",
-        ".dockerignore",
-        "Dockerfile",
-        "compose.yaml",
-        "requirements.txt",
-        "infrastructure/smoke.py",
         "docs/project/backlog.md",
         "docs/architecture/overview.md",
         "docs/engineering-standards/ENG-catalog.yaml"
       ],
-      "reviewed_at": "2026-11-30T17:14:41.987860+00:00",
+      "reviewed_at": "2026-11-30T18:43:32.081726+00:00",
       "status": "VALID"
     }
   ]

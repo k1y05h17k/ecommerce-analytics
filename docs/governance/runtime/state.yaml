@@ -2,27 +2,24 @@
   "schema_version": 1,
   "project": "E-Commerce Analytics",
   "current_gate": "2",
-  "gate_status": "IN_PROGRESS",
+  "gate_status": "APPROVED_WITH_REMARKS",
   "active_task": "docs/project/backlog.md#t-2--infraestrutura-e-ambiente",
-  "active_agent": "OPS",
+  "active_agent": "ORCH",
   "approved_gates": {
     "0": "APPROVED",
     "1A": "APPROVED_WITH_REMARKS",
     "1B": "APPROVED_WITH_REMARKS",
-    "1C": "APPROVED_WITH_REMARKS"
+    "1C": "APPROVED_WITH_REMARKS",
+    "2": "APPROVED_WITH_REMARKS"
   },
   "pending_approval": null,
   "blockers": {
-    "2": [
-      "Daemon Docker inacessível nesta sessão. Socket negou conexão mesmo com grupo listado e configuração Buildx em /tmp. Revalidar acesso em ambiente autorizado.",
-      "Python 3.12 ausente e DNS do PyPI indisponível nesta sessão. Resolver, fixar e auditar transitivas e executar o smoke local e no Compose.",
-      "FND-1C-04 sob ENG-SEC-001 tem revisão estática parcial. Falta confirmação em execução e revisão das evidências aplicáveis ao checkout e ao insumo oficial."
-    ],
+    "2": [],
     "3": [
       "Distribuição oficial ainda indisponível localmente."
     ],
     "operational": [
-      "Escrita em .git indisponível nesta sessão. Inicialização pelo responsável em ambiente autorizado."
+      "Git 2.53.0 em main com checkout e histórico legíveis na sessão. Escrita em .git, commits, hooks e worktrees não verificados."
     ]
   },
   "decision_refs": [
@@ -30,7 +27,9 @@
     "docs/project/decisions.md#adr-001--local-canônico-da-governança",
     "docs/project/decisions.md#d-003--aprovação-do-gate-1a-e-início-do-gate-1b",
     "docs/project/decisions.md#d-004--aprovação-do-gate-1b-e-início-do-gate-1c",
-    "docs/project/decisions.md#d-005--aceite-humano-final-do-gate-1c"
+    "docs/project/decisions.md#d-005--aceite-humano-final-do-gate-1c",
+    "docs/governance/runtime/evidence-index.yaml#ev-2-dependency-resolution",
+    "docs/project/decisions.md#d-006--aceite-humano-final-do-gate-2"
   ],
   "evidence_refs": [
     "EV-1C-REVISAO-RODADA",
@@ -42,8 +41,20 @@
     "EV-1C-ACEITE-HUMANO-FINAL",
     "EV-2-ATIVACAO-AUTORIZADA",
     "EV-2-INFRA-ESTATICA",
-    "EV-2-INFRA-EXECUCAO"
+    "EV-2-INFRA-EXECUCAO",
+    "EV-2-UBUNTU-HUMANO",
+    "EV-2-INFRA-COMPLETUDE",
+    "EV-2-RUNTIME-CONSOLIDACAO",
+    "EV-2-IMAGE-DIGEST-PIN",
+    "EV-2-UBUNTU-PRE-REMEDIACAO",
+    "EV-2-DEPENDENCY-REMEDIATION",
+    "EV-2-DEPENDENCY-RESOLUTION",
+    "EV-2-FINAL-CONSOLIDATION",
+    "EV-2-FINAL-REMEDIATION",
+    "EV-2-OPERATIONAL-CLOSURE",
+    "EV-2-QA-PARECER-FINAL-REPORTADO",
+    "EV-2-ACEITE-HUMANO-FINAL"
   ],
-  "next_action": "Em ambiente autorizado, resolver e auditar a stack em Python 3.12, validar o lock e o digest da imagem, executar smoke local e no Compose e completar as verificações aplicáveis de ENG-SEC-001.",
+  "next_action": "Aguardar autorização humana para versionamento e início do GATE 3.",
   "review_contract_ref": "docs/governance/contracts/foundation-review.yaml"
 }

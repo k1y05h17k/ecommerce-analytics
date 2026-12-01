@@ -41,3 +41,19 @@ A pessoa responsável aprovou o GATE 1C como APPROVED_WITH_REMARKS na mensagem �
 O [índice de evidências](../governance/runtime/evidence-index.yaml) registra o resumo humano em EV-1C-QA-PARECER-FINAL-REPORTADO e o aceite em EV-1C-ACEITE-HUMANO-FINAL. O parecer integral, a matriz de resultados por critério, os logs e os fingerprints originais ficaram indisponíveis nesta sessão. A verificação direta nesta sessão abrangeu os registros locais e as referências da decisão.
 
 FND-1C-01 e FND-1C-02 foram encerrados como RESOLVED por decisão humana. FND-1C-03 (LOW) foi aceito como ressalva de evidência histórica. FND-1C-04 (LOW) foi transferido para os [critérios de aceite do GATE 2](backlog.md#critérios-de-aceite-do-gate-2) com ENG-SEC-001. O início do GATE 2 aguarda autorização humana.
+
+## D-006 — Aceite humano final do GATE 2
+
+A pessoa responsável aprovou o GATE 2 como APPROVED_WITH_REMARKS no Prompt 05.6. ORCH persistiu a decisão e registrou o parecer independente reportado como READY_WITH_REMARKS. O relato informa 20 PASS, 0 FAIL, 0 BLOCKED, 0 N/A, fingerprints 7/7 e snapshot 19/19. A base operacional é EV-2-OPERATIONAL-CLOSURE. O parecer e o aceite constam como EV-2-QA-PARECER-FINAL-REPORTADO e EV-2-ACEITE-HUMANO-FINAL no [índice de evidências](../governance/runtime/evidence-index.yaml).
+
+FND-1C-04 foi encerrado como RESOLVED_WITH_REMARKS no escopo do GATE 2, com vínculo a [ENG-SEC-001](../engineering-standards/ENG-catalog.yaml).
+
+Ressalvas aceitas.
+
+- MEDIUM — Proveniência humana indireta.
+- LOW — IDs sem associação individual APP/LAB, ausência de log bruto e ausência de código de retorno.
+- INFORMATIONAL — Imagens e pacotes do SO fora da auditoria Python.
+
+Requisitos encaminhados ao GATE 3. Licença do dataset, atribuição da fonte, proteção dos dados Raw, imutabilidade dos arquivos originais e rastreabilidade da ingestão.
+
+Aguardar autorização humana para versionamento e início do GATE 3.
