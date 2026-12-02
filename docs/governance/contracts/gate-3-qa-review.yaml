@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "gate": "3",
+  "source": "Prompt 06.2",
+  "decision_ref": "docs/project/decisions.md#adr-001--local-canônico-da-governança",
+  "reviewer_ref": "docs/governance/definitions/QA.yaml",
+  "evidence_index_ref": "docs/governance/runtime/evidence-index.yaml",
+  "criterion_review_status": "COMPLETE",
+  "review_outcomes": [
+    "PASS",
+    "PASS_WITH_REMARKS",
+    "FAIL",
+    "BLOCKED"
+  ],
+  "finding_severities": [
+    "BLOCKER",
+    "HIGH",
+    "MEDIUM",
+    "LOW",
+    "INFORMATIONAL"
+  ],
+  "criteria": [
+    {
+      "id": "QA-01",
+      "description": "Aquisição e licença",
+      "acceptance_criteria": [
+        "Verificar origem oficial, versão fixa 2, licença CC BY-NC-SA 4.0, atribuição, manifesto, nove arquivos esperados, proteção Git e ausência de credenciais versionadas."
+      ],
+      "artifact_refs": [
+        "data/raw/acquisition-manifest.json",
+        ".gitignore"
+      ],
+      "evidence_refs": [
+        "EV-PRE-3-OLIST-V2",
+        "EV-3-ACQUISITION-RECONCILIATION"
+      ]
+    },
+    {
+      "id": "QA-02",
+      "description": "Integridade Raw",
+      "acceptance_criteria": [
+        "Verificar SHA-256 dos nove CSVs, correspondência com o manifesto, evidência de preservação antes e depois do ETL e ausência de sobrescrita indevida."
+      ],
+      "artifact_refs": [
+        "data/raw/acquisition-manifest.json",
+        "data/processed/etl-manifest.json"
+      ],
+      "evidence_refs": [
+        "EV-PRE-3-OLIST-V2",
+        "EV-3-ETL-REAL"
+      ]
+    },
+    {
+      "id": "QA-03",
+      "description": "Schema Validation",
+      "acceptance_criteria": [
+        "Verificar tipos, nulabilidade, chaves, identificadores, CEPs, datas, domínios e precisão monetária dos nove contratos.",
+        "Confirmar que zero rejeições não resulta de coerção silenciosa ou descarte de registros."
+      ],
+      "artifact_refs": [
+        "src/validation/olist_schema.py",
+        "data/processed/etl-manifest.json"
+      ],
+      "evidence_refs": [
+        "EV-3-RAW-PROFILE",
+        "EV-3-ETL-REAL",
+        "EV-3-ETL-TESTS"
+      ]
+    },
+    {
+      "id": "QA-04",
+      "description": "Data Quality",
+      "acceptance_criteria": [
+        "Revisar as 37 regras que sinalizaram ocorrências.",
+        "Verificar quantificação dos problemas, denominadores dos percentuais, severidade, estratégia de tratamento, justificativas, impactos analíticos e preservação das linhas tipáveis.",
+        "Distinguir problemas estruturais de limitações analíticas.",
+        "Não exigir ausência absoluta de problemas na base original."
+      ],
+      "artifact_refs": [
+        "docs/project/olist-pipeline.md",
+        "data/processed/etl-manifest.json"
+      ],
+      "evidence_refs": [
+        "EV-3-RAW-PROFILE",
+        "EV-3-ETL-REAL"
+      ]
+    },
+    {
+      "id": "QA-05",
+      "description": "Cardinalidade",
+      "acceptance_criteria": [
+        "Verificar os cinco merges e confirmar grãos de origem e destino, chaves utilizadas, cardinalidade esperada, validação explícita, contagens antes e depois, ausência de multiplicação monetária e tratamento dos registros órfãos.",
+        "Verificar que geolocalização, pagamentos, itens e avaliações não introduzem joins muitos-para-muitos indevidos."
+      ],
+      "artifact_refs": [
+        "src/analytics/olist_tables.py",
+        "data/processed/etl-manifest.json"
+      ],
+      "evidence_refs": [
+        "EV-3-ETL-REAL",
+        "EV-3-ETL-TESTS"
+      ]
+    },
+    {
+      "id": "QA-06",
+      "description": "Precisão monetária",
+      "acceptance_criteria": [
+        "Verificar tipos decimais, precisão e escala, schema Parquet, reconciliação de preço e frete e ausência de conversão silenciosa para float em operações que exigem precisão exata."
+      ],
+      "artifact_refs": [
+        "src/transformation/olist_parquet.py",
+        "data/processed/etl-manifest.json"
+      ],
+      "evidence_refs": [
+        "EV-3-ETL-REAL",
+        "EV-3-ETL-TESTS"
+      ]
+    },
+    {
+      "id": "QA-07",
+      "description": "Camada Processed",
+      "acceptance_criteria": [
+        "Verificar os nove Parquets e conferir schemas, contagens, linhagem, checksums, correspondência com os CSVs e total reportado de 1.550.922 linhas."
+      ],
+      "artifact_refs": [
+        "data/raw/acquisition-manifest.json",
+        "data/processed/etl-manifest.json"
+      ],
+      "evidence_refs": [
+        "EV-3-ETL-REAL"
+      ]
+    },
+    {
+      "id": "QA-08",
+      "description": "Camada Analytics",
+      "acceptance_criteria": [
+        "Verificar orders_analytics com uma linha por order_id, 99.441 pedidos reportados, unicidade, status, datas, UF, flags de elegibilidade e avaliações.",
+        "Verificar order_items_analytics com uma linha por order_id + order_item_id, 112.650 itens reportados, unicidade, produto, categoria, vendedor, preço e frete.",
+        "Confirmar que os dois grãos permanecem independentes."
+      ],
+      "artifact_refs": [
+        "data/processed/etl-manifest.json",
+        "docs/project/olist-pipeline.md"
+      ],
+      "evidence_refs": [
+        "EV-3-ETL-REAL",
+        "EV-3-ETL-TESTS"
+      ]
+    },
+    {
+      "id": "QA-09",
+      "description": "Consolidação de avaliações",
+      "acceptance_criteria": [
+        "Avaliar a estratégia de selecionar a avaliação válida mais recente.",
+        "Verificar critério temporal, desempate determinístico, tratamento de avaliações ausentes, domínio de notas, cobertura, limitações e ausência de duplicação de pedidos.",
+        "Não substituir a estratégia sem identificar problema concreto."
+      ],
+      "artifact_refs": [
+        "src/analytics/olist_tables.py",
+        "docs/project/olist-pipeline.md"
+      ],
+      "evidence_refs": [
+        "EV-3-ETL-REAL",
+        "EV-3-ETL-TESTS"
+      ]
+    },
+    {
+      "id": "QA-10",
+      "description": "Idempotência e determinismo",
+      "acceptance_criteria": [
+        "Verificar evidências das duas execuções reais de make etl.",
+        "Confirmar equivalência lógica dos 11 Parquets, reutilização da geração existente, integridade Raw, consistência dos manifests e ausência de efeitos colaterais indevidos.",
+        "Não executar novamente o ETL quando isso exigir escrita."
+      ],
+      "artifact_refs": [
+        "data/raw/acquisition-manifest.json",
+        "data/processed/etl-manifest.json",
+        "docs/project/olist-pipeline.md"
+      ],
+      "evidence_refs": [
+        "EV-3-ETL-REAL",
+        "EV-3-ETL-TESTS"
+      ]
+    },
+    {
+      "id": "QA-11",
+      "description": "Testes e qualidade de código",
+      "acceptance_criteria": [
+        "Revisar cobertura dos testes, casos positivos e negativos, cardinalidade, precisão monetária, schema, integridade, idempotência, consolidação de avaliações e resultados Pytest e Ruff.",
+        "Verificar fingerprints das evidências.",
+        "Executar somente verificações adicionais compatíveis com o sandbox read-only, quando necessárias.",
+        "Não repetir a suíte completa sem justificativa."
+      ],
+      "artifact_refs": [
+        "tests/test_olist_etl.py",
+        "tests/test_acquire_olist.py"
+      ],
+      "evidence_refs": [
+        "EV-3-ETL-TESTS",
+        "EV-3-ETL-REAL"
+      ]
+    },
+    {
+      "id": "QA-12",
+      "description": "Cobertura acadêmica",
+      "acceptance_criteria": [
+        "Verificar disponibilidade dos campos, grãos e flags necessários para VIZ-001 (evolução mensal de pedidos), VIZ-002 (valor bruto por categoria), VIZ-003 (distribuição do tempo de entrega), VIZ-004 (taxa de atraso por UF), VIZ-005 (distribuição das avaliações) e VIZ-006 (composição das avaliações por pontualidade).",
+        "Verificar compatibilidade com o contrato de métricas.",
+        "Não implementar métricas ou gráficos."
+      ],
+      "artifact_refs": [
+        "docs/project/requirements.md",
+        "docs/architecture/metric-contract.yaml",
+        "docs/project/olist-pipeline.md",
+        "data/processed/etl-manifest.json"
+      ],
+      "evidence_refs": [
+        "EV-3-ETL-REAL",
+        "EV-3-TRACEABILITY-REVIEW"
+      ]
+    },
+    {
+      "id": "QA-13",
+      "description": "Evidências e governança",
+      "acceptance_criteria": [
+        "Verificar EV-3-ETL-REAL, EV-3-ETL-TESTS, fingerprints atuais, estado e backlog, rastreabilidade DE-001 a DE-015, aprovações históricas e alterações no validador realizadas durante a ativação.",
+        "Confirmar que os critérios de aprovação não foram flexibilizados.",
+        "Avaliar EV-3-ACQUISITION-INTEGRATION, atualmente STALE.",
+        "Determinar se a alteração do Makefile afetou somente o fingerprint, alterou o comportamento da aquisição ou exige revalidação direcionada.",
+        "Não aceitar evidência STALE como válida sem justificativa verificável.",
+        "Considerar as evidências de reconciliação posteriormente produzidas, preservando o critério original."
+      ],
+      "artifact_refs": [
+        "docs/governance/runtime/state.yaml",
+        "docs/project/backlog.md",
+        "docs/project/olist-pipeline.md#matriz-de-rastreabilidade-do-gate-3",
+        "docs/project/decisions.md",
+        "docs/governance/validate.py",
+        "Makefile"
+      ],
+      "evidence_refs": [
+        "EV-3-ETL-REAL",
+        "EV-3-ETL-TESTS",
+        "EV-3-ACQUISITION-INTEGRATION",
+        "EV-3-ACQUISITION-RECONCILIATION",
+        "EV-3-TRANSITION-REVALIDATION",
+        "EV-3-TRACEABILITY-REVIEW"
+      ]
+    },
+    {
+      "id": "QA-14",
+      "description": "Reprodutibilidade e segurança",
+      "acceptance_criteria": [
+        "Verificar uv.lock, grupo acquisition, comandos Makefile, documentação de execução e auditoria das dependências adicionadas.",
+        "Verificar exclusão de Raw, Processed e Analytics do Git conforme política, ausência de segredos, ausência de comentários de clientes nos logs e limitações da execução local e Docker."
+      ],
+      "artifact_refs": [
+        "uv.lock",
+        "pyproject.toml",
+        "Makefile",
+        ".gitignore",
+        "docs/project/olist-pipeline.md"
+      ],
+      "evidence_refs": [
+        "EV-3-ACQUISITION-INTEGRATION",
+        "EV-3-ACQUISITION-RECONCILIATION",
+        "EV-3-ETL-REAL",
+        "EV-3-ETL-TESTS"
+      ]
+    },
+    {
+      "id": "QA-15",
+      "description": "Prontidão para GATE 4",
+      "acceptance_criteria": [
+        "Confirmar dados analíticos disponíveis, contrato de métricas suportado, qualidade documentada, limitações conhecidas, ausência de bloqueios críticos e separação entre engenharia de dados e métricas finais."
+      ],
+      "artifact_refs": [
+        "data/processed/etl-manifest.json",
+        "docs/architecture/metric-contract.yaml",
+        "docs/project/olist-pipeline.md"
+      ],
+      "evidence_refs": [
+        "EV-3-ETL-REAL",
+        "EV-3-ETL-TESTS",
+        "EV-3-TRACEABILITY-REVIEW"
+      ]
+    }
+  ],
+  "review_evidence_ref": "EV-3-QA-PARECER-FINAL-REPORTADO"
+}

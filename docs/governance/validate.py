@@ -110,8 +110,11 @@ def check_layout(state, index):
         path, _, anchor = reference.partition("#")
         content = (ROOT / path).read_text()
         if anchor:
-            headings = re.findall(r"^## (.+)$", content, re.M)
-            anchors = [re.sub(r"[^\w -]", "", text.lower()).replace(" ", "-") for text in headings]
+            if path == "docs/governance/runtime/evidence-index.yaml":
+                anchors = [entry["evidence_id"].lower() for entry in json.loads(content)["entries"]]
+            else:
+                headings = re.findall(r"^#{1,6} (.+)$", content, re.M)
+                anchors = [re.sub(r"[^\w -]", "", text.lower()).replace(" ", "-") for text in headings]
             if anchor not in anchors:
                 raise AssertionError(reference)
 
@@ -300,17 +303,32 @@ def operational_state_valid(state):
     )
 
 
-def gate_1c_human_acceptance(state, evidence):
-    ref = "EV-1C-ACEITE-HUMANO-FINAL"
+HUMAN_ACCEPTANCE_REFS = {
+    "1C": (
+        "EV-1C-ACEITE-HUMANO-FINAL",
+        "docs/project/decisions.md#d-005--aceite-humano-final-do-gate-1c",
+    ),
+    "2": (
+        "EV-2-ACEITE-HUMANO-FINAL",
+        "docs/project/decisions.md#d-006--aceite-humano-final-do-gate-2",
+    ),
+}
+
+
+def human_acceptance_valid(gate, state, evidence):
+    ref, artifact = HUMAN_ACCEPTANCE_REFS[gate]
     result = evidence.get("result", {})
     return (
         evidence.get("evidence_id") == ref and ref in state["evidence_refs"]
-        and evidence.get("artifact_ref")
-        == "docs/project/decisions.md#d-005--aceite-humano-final-do-gate-1c"
+        and evidence.get("artifact_ref") == artifact
         and result.get("approved_by") == "HUMAN"
-        and result.get("status") == state["approved_gates"].get("1C")
+        and result.get("status") == state["approved_gates"].get(gate)
         and result.get("status") in APPROVALS
     )
+
+
+def gate_1c_human_acceptance(state, evidence):
+    return human_acceptance_valid("1C", state, evidence)
 
 
 def authorized_transition(previous, current, *, acceptance=None, activation_authorized=False):
@@ -322,16 +340,20 @@ def authorized_transition(previous, current, *, acceptance=None, activation_auth
         and all(current["approved_gates"].get(gate) == approval
                 for gate, approval in previous["approved_gates"].items())
     )
-    if not preserves_history:
-        return False
-    if source != "1C":
-        return previous["gate_status"] == "READY_FOR_APPROVAL"
-    return (
-        previous["gate_status"] in APPROVALS and current["gate_status"] == "IN_PROGRESS"
-        and activation_authorized is True and acceptance is not None
-        and gate_1c_human_acceptance(previous, acceptance)
-        and gate_1c_human_acceptance(current, acceptance)
+    if not (
+        preserves_history
+        and previous["gate_status"] in APPROVALS
         and previous["approved_gates"].get("0") == "APPROVED"
+        and current["gate_status"] == "IN_PROGRESS"
+        and activation_authorized is True
+    ):
+        return False
+    if source not in HUMAN_ACCEPTANCE_REFS:
+        return True
+    return (
+        acceptance is not None
+        and human_acceptance_valid(source, previous, acceptance)
+        and human_acceptance_valid(source, current, acceptance)
     )
 
 

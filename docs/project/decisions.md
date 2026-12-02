@@ -57,3 +57,21 @@ Ressalvas aceitas.
 Requisitos encaminhados ao GATE 3. Licença do dataset, atribuição da fonte, proteção dos dados Raw, imutabilidade dos arquivos originais e rastreabilidade da ingestão.
 
 Aguardar autorização humana para versionamento e início do GATE 3.
+
+## D-007 — Aceite humano final do GATE 3
+
+A pessoa responsável aprovou o GATE 3 como APPROVED_WITH_REMARKS na mensagem «GATE 3 — FINAL HUMAN APPROVAL AND BASELINE», após conferência local da consistência das evidências. O operador transferiu o parecer independente READY_WITH_REMARKS, com 13 PASS, 2 PASS_WITH_REMARKS, 0 FAIL e 0 BLOCKED. O relato registra oito fingerprints válidos, encerramento dos findings anteriores e revisão em sessão distinta, sandbox read-only, política never e ausência de caminhos graváveis. A procedência dos dados de independência é o relato do operador.
+
+O [índice de evidências](../governance/runtime/evidence-index.yaml) registra EV-3-QA-PARECER-FINAL-REPORTADO e EV-3-ACEITE-HUMANO-FINAL.
+
+Ressalvas aceitas.
+
+- Cobertura incompleta de traduções.
+- Cobertura incompleta de avaliações.
+- Seleção da avaliação válida mais recente por pedido.
+- Recorte de elegibilidade logística.
+- ETL validado localmente.
+- Execução Docker fora da verificação.
+- Idempotência, resultados de testes e auditoria sustentados por evidências reportadas.
+
+O commit local da baseline foi autorizado. A ativação do GATE 4 aguarda autorização humana. [Handoff para DA](../governance/runtime/handoffs/T-3-to-DA.yaml)

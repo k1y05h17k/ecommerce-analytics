@@ -10,6 +10,7 @@ dependencies = [
 ]
 
 [dependency-groups]
+acquisition = ["kagglehub==1.0.3"]
 dev = ["pytest", "ruff"]
 lab = ["jupyterlab"]
 

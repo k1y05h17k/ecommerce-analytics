@@ -51,7 +51,12 @@ def run():
         skipped = dict(gate_2, approved_gates=foundation)
         check("REG-001", operational_state_valid(gate_1b)
               and historical_gate_1b_valid(gate_1b, backlog, handoff, tasks, evidence))
-        check("REG-002", authorized_transition(gate_1b, gate_1c))
+        accepted_1b = dict(gate_1b, gate_status=foundation["1B"],
+                           approved_gates=foundation, pending_approval=None)
+        started_1c = dict(gate_1c, gate_status="IN_PROGRESS", pending_approval=None)
+        check("REG-002", authorized_transition(accepted_1b, started_1c, activation_authorized=True)
+              and not authorized_transition(gate_1b, started_1c, activation_authorized=True)
+              and not authorized_transition(accepted_1b, gate_1c, activation_authorized=True))
         check("REG-003", authorized_transition(accepted_1c, gate_2, **activation))
         check("REG-004", not operational_state_valid(missing_1b)
               and not authorized_transition(gate_1b, missing_1b))
@@ -82,6 +87,47 @@ def run():
               and not authorized_transition(accepted_1c, dict(gate_2, approved_gates={
                   **approved, "1C": "APPROVED",
               }), **activation))
+
+        approval_2 = {
+            "evidence_id": "EV-2-ACEITE-HUMANO-FINAL",
+            "artifact_ref": "docs/project/decisions.md#d-006--aceite-humano-final-do-gate-2",
+            "result": {"approved_by": "HUMAN", "status": "APPROVED_WITH_REMARKS"},
+        }
+        approved_through_2 = dict(approved, **{"2": approval_2["result"]["status"]})
+        accepted_2 = dict(gate_2, gate_status=approved_through_2["2"],
+                          approved_gates=approved_through_2,
+                          evidence_refs=[*gate_2["evidence_refs"], approval_2["evidence_id"]])
+        gate_3 = dict(accepted_2, current_gate="3", gate_status="IN_PROGRESS",
+                      active_task="etl", active_agent="DE")
+        activate_3 = dict(acceptance=approval_2, activation_authorized=True)
+        check("REG-011", authorized_transition(accepted_2, gate_3, **activate_3))
+        unqualified = dict(approved_through_2, **{"2": "APPROVED"})
+        check("REG-012", authorized_transition(
+            dict(accepted_2, gate_status="APPROVED", approved_gates=unqualified),
+            dict(gate_3, approved_gates=unqualified),
+            acceptance=dict(approval_2, result={"approved_by": "HUMAN", "status": "APPROVED"}),
+            activation_authorized=True,
+        ))
+        check("REG-013", not authorized_transition(accepted_2, gate_3, acceptance=approval_2))
+        for status in ("READY_FOR_APPROVAL", "BLOCKED", "REJECTED"):
+            check(f"REG-014 ({status})", not authorized_transition(
+                dict(gate_2, gate_status=status, pending_approval="2"), gate_3, **activate_3,
+            ))
+        missing_prerequisite = dict(approved_through_2)
+        del missing_prerequisite["1C"]
+        check("REG-015", not authorized_transition(
+            accepted_2, dict(gate_3, approved_gates=missing_prerequisite), **activate_3,
+        ))
+        gate_4 = dict(gate_3, current_gate="4",
+                      approved_gates=dict(approved_through_2, **{"3": "APPROVED"}))
+        check("REG-016", not authorized_transition(accepted_2, gate_4, **activate_3)
+              and not authorized_transition(gate_3, gate_3, **activate_3))
+        check("REG-017", not authorized_transition(accepted_2, dict(
+            gate_3, approved_gates=dict(approved_through_2, **{"1B": "APPROVED"}),
+        ), **activate_3))
+        check("REG-018", not authorized_transition(accepted_2, gate_3, activation_authorized=True)
+              and not authorized_transition(accepted_2, gate_3, **activation)
+              and not authorized_transition(accepted_2, dict(gate_3, evidence_refs=[]), **activate_3))
 
     check_state_contract(real_state)
     check_gate_1c_state()

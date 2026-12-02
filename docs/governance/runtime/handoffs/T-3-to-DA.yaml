@@ -1,0 +1,29 @@
+{
+  "task_id": "T-3",
+  "gate": "3",
+  "source": "ORCH",
+  "target": "DA",
+  "status": "COMPLETE",
+  "output_refs": [
+    "data/processed/etl-manifest.json",
+    "data/analytics/etl/674bd9c0e2934f90ab71ef7d15064e31/orders_analytics.parquet",
+    "data/analytics/etl/674bd9c0e2934f90ab71ef7d15064e31/order_items_analytics.parquet",
+    "data/processed/etl/674bd9c0e2934f90ab71ef7d15064e31/quality.json",
+    "docs/architecture/metric-contract.yaml",
+    "docs/project/olist-pipeline.md#inventário-dicionário-e-schema"
+  ],
+  "changed_files": [],
+  "evidence_refs": [
+    "EV-3-ETL-REAL",
+    "EV-3-TRACEABILITY-REVIEW",
+    "EV-3-QA-PARECER-FINAL-REPORTADO",
+    "EV-3-ACEITE-HUMANO-FINAL"
+  ],
+  "decisions": [
+    "Usar uma geração do manifesto para preservar a linhagem. Pedidos: 99.441, grão order_id, flags logistics_eligible e review_eligible.",
+    "Itens: 112.650, grão order_id + order_item_id, flag amount_eligible. Reconciliação de preço e frete em EV-3-ETL-REAL.",
+    "Aplicar os limites e ressalvas registrados em D-007 ao definir coortes e denominadores."
+  ],
+  "blockers": [],
+  "next_action": "Aguardar autorização humana para ativar o GATE 4 e iniciar métricas e EDA."
+}

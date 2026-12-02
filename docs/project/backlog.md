@@ -53,4 +53,18 @@ GATE 2 encerrado como APPROVED_WITH_REMARKS por aprovação humana no Prompt 05.
 - FND-1C-04 encerrado como RESOLVED_WITH_REMARKS no escopo do GATE 2. A auditoria reconciliada abrangeu dependências Python. [ENG-SEC-001](../engineering-standards/ENG-catalog.yaml)
 - Licença do dataset, atribuição da fonte, proteção dos dados Raw, imutabilidade dos arquivos originais e rastreabilidade da ingestão ficam encaminhadas ao GATE 3.
 
-Aguardar autorização humana para versionamento e início do GATE 3.
+## T-3 — Ingestão, ETL e qualidade dos dados
+
+GATE 3 executado por autorização humana do Prompt 06, conforme confirmação no PRE-GATE 3. GATE 2 mantém o aceite registrado em D-006. A aquisição preparatória disponibilizou os nove CSVs oficiais da versão 2 e confirmou a licença e a atribuição. Evidência EV-PRE-3-OLIST-V2 no [índice](../governance/runtime/evidence-index.yaml).
+
+DE é responsável pelo pipeline. ORCH coordena a transição e a execução sequencial com um escritor. A revisão independente de integridade precede o aceite final do gate.
+
+Use `make download-data` para verificar ou disponibilizar a versão 2. Execute `uv run --locked python -m src.ingestion.profile_olist` para produzir o perfil local. Evidências EV-3-ACQUISITION-RECONCILIATION e EV-3-RAW-PROFILE.
+
+Lotes B e C concluídos em execução sequencial por DE com coordenação ORCH. A análise de qualidade e a implementação foram conduzidas na mesma execução. A [documentação do pipeline](olist-pipeline.md) reúne contratos, resultados e comandos. Evidências EV-3-ETL-REAL e EV-3-ETL-TESTS. GATE 3 encerrado como APPROVED_WITH_REMARKS por [D-007](decisions.md#d-007--aceite-humano-final-do-gate-3).
+
+A remediação reconciliou as evidências de transição e aquisição e publicou a [matriz DE-001 a DE-015](olist-pipeline.md#matriz-de-rastreabilidade-do-gate-3). A revisão anterior foi técnica da implementação. O parecer independente transferido pelo operador foi READY_WITH_REMARKS. Os findings anteriores foram encerrados.
+
+O [contrato canônico de QA do GATE 3](../governance/contracts/gate-3-qa-review.yaml) registra os critérios QA-01 a QA-15 do Prompt 06.2 e orienta a revisão do [handoff T-3](../governance/runtime/handoffs/T-3.yaml).
+
+O [handoff para DA](../governance/runtime/handoffs/T-3-to-DA.yaml) está preparado. O GATE 4 aguarda autorização humana.

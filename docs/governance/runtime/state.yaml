@@ -1,26 +1,23 @@
 {
   "schema_version": 1,
   "project": "E-Commerce Analytics",
-  "current_gate": "2",
+  "current_gate": "3",
   "gate_status": "APPROVED_WITH_REMARKS",
-  "active_task": "docs/project/backlog.md#t-2--infraestrutura-e-ambiente",
+  "active_task": "docs/project/backlog.md#t-3--ingestão-etl-e-qualidade-dos-dados",
   "active_agent": "ORCH",
   "approved_gates": {
     "0": "APPROVED",
     "1A": "APPROVED_WITH_REMARKS",
     "1B": "APPROVED_WITH_REMARKS",
     "1C": "APPROVED_WITH_REMARKS",
-    "2": "APPROVED_WITH_REMARKS"
+    "2": "APPROVED_WITH_REMARKS",
+    "3": "APPROVED_WITH_REMARKS"
   },
   "pending_approval": null,
   "blockers": {
     "2": [],
-    "3": [
-      "Distribuição oficial ainda indisponível localmente."
-    ],
-    "operational": [
-      "Git 2.53.0 em main com checkout e histórico legíveis na sessão. Escrita em .git, commits, hooks e worktrees não verificados."
-    ]
+    "3": [],
+    "operational": []
   },
   "decision_refs": [
     "docs/project/decisions.md",
@@ -29,7 +26,8 @@
     "docs/project/decisions.md#d-004--aprovação-do-gate-1b-e-início-do-gate-1c",
     "docs/project/decisions.md#d-005--aceite-humano-final-do-gate-1c",
     "docs/governance/runtime/evidence-index.yaml#ev-2-dependency-resolution",
-    "docs/project/decisions.md#d-006--aceite-humano-final-do-gate-2"
+    "docs/project/decisions.md#d-006--aceite-humano-final-do-gate-2",
+    "docs/project/decisions.md#d-007--aceite-humano-final-do-gate-3"
   ],
   "evidence_refs": [
     "EV-1C-REVISAO-RODADA",
@@ -53,8 +51,19 @@
     "EV-2-FINAL-REMEDIATION",
     "EV-2-OPERATIONAL-CLOSURE",
     "EV-2-QA-PARECER-FINAL-REPORTADO",
-    "EV-2-ACEITE-HUMANO-FINAL"
+    "EV-2-ACEITE-HUMANO-FINAL",
+    "EV-PRE-3-OLIST-V2",
+    "EV-3-ACQUISITION-INTEGRATION",
+    "EV-3-RAW-PROFILE",
+    "EV-3-ETL-REAL",
+    "EV-3-ETL-TESTS",
+    "EV-3-TRANSITION-REVALIDATION",
+    "EV-3-ACQUISITION-RECONCILIATION",
+    "EV-3-TRACEABILITY-REVIEW",
+    "EV-3-QA-CONTRACT",
+    "EV-3-QA-PARECER-FINAL-REPORTADO",
+    "EV-3-ACEITE-HUMANO-FINAL"
   ],
-  "next_action": "Aguardar autorização humana para versionamento e início do GATE 3.",
+  "next_action": "Aguardar autorização humana para ativar o GATE 4. Handoff para DA em docs/governance/runtime/handoffs/T-3-to-DA.yaml.",
   "review_contract_ref": "docs/governance/contracts/foundation-review.yaml"
 }

@@ -1,0 +1,58 @@
+{
+  "task_id": "T-3",
+  "gate": "3",
+  "source": "DE",
+  "target": "QA",
+  "status": "COMPLETE",
+  "output_refs": [
+    "docs/governance/contracts/gate-3-qa-review.yaml",
+    "docs/project/olist-pipeline.md",
+    "data/processed/etl-manifest.json",
+    "data/processed/etl/674bd9c0e2934f90ab71ef7d15064e31/quality.json"
+  ],
+  "changed_files": [
+    "Makefile",
+    "src/olist_etl.py",
+    "src/ingestion/olist_csv.py",
+    "src/validation/olist_schema.py",
+    "src/validation/olist_quality.py",
+    "src/transformation/olist_parquet.py",
+    "src/analytics/olist_tables.py",
+    "tests/test_olist_etl.py",
+    "docs/project/olist-pipeline.md",
+    "docs/project/backlog.md",
+    "docs/governance/runtime/state.yaml",
+    "docs/governance/runtime/evidence-index.yaml",
+    "docs/governance/runtime/context-index.yaml",
+    "docs/governance/runtime/handoffs/T-3.yaml",
+    "docs/governance/contracts/gate-3-qa-review.yaml",
+    "docs/project/decisions.md",
+    "docs/governance/runtime/handoffs/T-3-to-DA.yaml"
+  ],
+  "evidence_refs": [
+    "EV-3-ETL-REAL",
+    "EV-3-ETL-TESTS",
+    "EV-PRE-3-OLIST-V2",
+    "EV-3-ACQUISITION-INTEGRATION",
+    "EV-3-RAW-PROFILE",
+    "EV-3-TRANSITION-REVALIDATION",
+    "EV-3-ACQUISITION-RECONCILIATION",
+    "EV-3-TRACEABILITY-REVIEW",
+    "EV-3-QA-CONTRACT",
+    "EV-3-QA-PARECER-FINAL-REPORTADO",
+    "EV-3-ACEITE-HUMANO-FINAL"
+  ],
+  "decisions": [
+    "Preservar linhas tipáveis e sinalizar anomalias no relatório.",
+    "Usar cadastro para UF. Selecionar a avaliação válida mais recente por pedido.",
+    "Publicar a geração Processed e Analytics por manifesto único.",
+    "Revisão anterior classificada como revisão técnica da implementação na mesma sessão, com sandbox gravável e escalonamento disponível. Resultado contextual: 10 PASS, 3 PASS_WITH_REMARKS, 1 FAIL (QA-13), 1 BLOCKED (QA-15).",
+    "Fingerprint de transição divergente reconciliado: registro histórico STALE, regressões direcionadas aprovadas e nova evidência vinculada. Fingerprint de aquisição histórico permanece STALE. Diff, reconstrução e prévia confirmaram a mesma receita.",
+    "Matriz DE-001 a DE-015 conferida. Títulos de DE-001 a DE-004 reconstruídos do escopo original do lote A e formalizados por autorização humana.",
+    "Resultados reaproveitados: nove Raw e nove Processed, dois Analytics, 1.550.922 linhas Processed, 99.441 pedidos, 112.650 itens, 37 alertas, cinco merges, 18 testes reportados e 11 testes finais de ETL. Reexecução preservou a geração.",
+    "Riscos residuais: cobertura de avaliações e traduções, seleção da avaliação válida mais recente e limitações de elegibilidade logística.",
+    "Parecer independente transferido pelo operador: READY_WITH_REMARKS, 13 PASS, 2 PASS_WITH_REMARKS. GATE 3 aprovado com ressalvas em D-007."
+  ],
+  "blockers": [],
+  "next_action": "Aguardar autorização humana para ativar o GATE 4. Handoff para DA em docs/governance/runtime/handoffs/T-3-to-DA.yaml."
+}

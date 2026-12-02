@@ -565,7 +565,7 @@
     {
       "evidence_id": "EV-1C-QA-PARECER-FINAL-REPORTADO",
       "artifact_ref": "docs/project/decisions.md#d-005--aceite-humano-final-do-gate-1c",
-      "input_fingerprint": "f5b27a03c34036b8c1047b648ea502cc6de773d2cb13ec0addc6fcc09074d53c",
+      "input_fingerprint": "b2cc9b80b3e5583418e25c516831eeb961829842fb9cdcce48de0387425abdcd",
       "command": "Registro do resumo fornecido na mensagem de aceite humano.",
       "environment": "Sessão atual de registro documental",
       "timestamp": "2026-11-29T23:06:40.586182+00:00",
@@ -587,7 +587,12 @@
         "independently_confirmed_finding": "FND-1C-01",
         "architecture_ready_for_gate": "2",
         "validity_scope": "Proveniência e conteúdo do resumo humano. SHA-256 das entradas atuais do registro.",
-        "limitations": "Parecer integral, resultado individual R01–R20, logs e fingerprints originais indisponíveis nesta sessão."
+        "limitations": "Parecer integral, resultado individual R01–R20, logs e fingerprints originais indisponíveis nesta sessão.",
+        "documentary_revalidation": {
+          "timestamp": "2026-12-02T16:59:42.173245+00:00",
+          "previous_fingerprint": "f5b27a03c34036b8c1047b648ea502cc6de773d2cb13ec0addc6fcc09074d53c",
+          "scope": "D-007 acrescentada ao final de decisões sem alteração da decisão histórica."
+        }
       },
       "status_note": "Fingerprint documental reconciliado por ORCH. D-006 foi acrescentada e D-005 foi preservada integralmente."
     },
@@ -1823,7 +1828,7 @@
     {
       "evidence_id": "EV-2-QA-PARECER-FINAL-REPORTADO",
       "artifact_ref": "docs/project/decisions.md#d-006--aceite-humano-final-do-gate-2",
-      "input_fingerprint": "f5b27a03c34036b8c1047b648ea502cc6de773d2cb13ec0addc6fcc09074d53c",
+      "input_fingerprint": "b2cc9b80b3e5583418e25c516831eeb961829842fb9cdcce48de0387425abdcd",
       "command": "Registro do parecer independente reportado na decisão humana.",
       "environment": "Registro administrativo local por ORCH",
       "timestamp": "2026-11-30T18:51:52.835807+00:00",
@@ -1843,7 +1848,12 @@
         "reported_file_fingerprint_match": "7/7",
         "reported_snapshot_match": "19/19",
         "operational_basis_ref": "EV-2-OPERATIONAL-CLOSURE",
-        "validity_scope": "Registro documental do parecer reportado."
+        "validity_scope": "Registro documental do parecer reportado.",
+        "documentary_revalidation": {
+          "timestamp": "2026-12-02T16:59:42.173245+00:00",
+          "previous_fingerprint": "f5b27a03c34036b8c1047b648ea502cc6de773d2cb13ec0addc6fcc09074d53c",
+          "scope": "D-007 acrescentada ao final de decisões sem alteração da decisão histórica."
+        }
       }
     },
     {
@@ -1859,7 +1869,7 @@
         "docs/project/decisions.md",
         "docs/engineering-standards/ENG-catalog.yaml"
       ],
-      "status": "VALID",
+      "status": "STALE",
       "result": {
         "source": "Decisão humana do Prompt 05.6, confirmada na solicitação de persistência.",
         "approved_by": "HUMAN",
@@ -1889,7 +1899,470 @@
           "Imutabilidade dos arquivos originais",
           "Rastreabilidade da ingestão"
         ],
-        "next_action": "Aguardar autorização humana para versionamento e início do GATE 3."
+        "next_action": "Aguardar autorização humana para versionamento e início do GATE 3.",
+        "snapshot_scope": "Fingerprint histórico divergente antes do encerramento do GATE 3. Aceite humano preservado em D-006 e no histórico do estado."
+      }
+    },
+    {
+      "evidence_id": "EV-2-3-TRANSITION-REMEDIATION",
+      "artifact_ref": "docs/governance/test_gate_state.py",
+      "input_fingerprint": "0651766d9a7c3fa6dee46ed0c590bf9c8a5a9fc6ccc4d5658ae549eb38636da2",
+      "command": "python3 -B docs/governance/test_gate_state.py",
+      "environment": "Python local no workspace, execução direta por ORCH com fixtures isoladas",
+      "timestamp": "2026-12-01T19:11:12.843457+00:00",
+      "dependencies": [
+        "docs/governance/test_gate_state.py",
+        "docs/governance/validate.py"
+      ],
+      "status": "STALE",
+      "result": {
+        "regressions": "REG-001 a REG-018, T01 e T34 passaram.",
+        "related_checks": "Modos --gate-1b e --gate-1c passaram. Execução geral ainda falha na referência preexistente docs/governance/runtime/evidence-index.yaml#ev-2-dependency-resolution, reproduzida em HEAD.",
+        "scope": "Validação da transição em fixtures e conferência do aceite canônico com candidato em memória. Estado operacional preservado.",
+        "next_action": "Disponibilizar os CSVs oficiais e confirmar a licença antes da ativação efetiva do GATE 3.",
+        "reconciliation": "O fingerprint histórico foi reproduzido em memória revertendo apenas o tratamento de âncoras YAML e a leitura de subtítulos Markdown em check_layout. O teste e a lógica de transição permaneceram idênticos à versão do fingerprint anterior. Ver EV-3-TRANSITION-REVALIDATION."
+      }
+    },
+    {
+      "evidence_id": "EV-PRE-3-OLIST-V2",
+      "artifact_ref": "data/raw/acquisition-manifest.json",
+      "input_fingerprint": "79aad27a3f5a8da46549cd49586189e484d29990c85f1cc18a4cefb6482a105d",
+      "command": "uv --no-config run --no-project --python 3.12.16 --with kagglehub==1.0.3 python src/ingestion/acquire_olist.py",
+      "environment": "Ubuntu, Python 3.12.16, KaggleHub 1.0.3, download público autorizado fora do sandbox",
+      "timestamp": "2026-12-01T19:25:52.117387+00:00",
+      "dependencies": [
+        "data/raw/acquisition-manifest.json",
+        "src/ingestion/acquire_olist.py",
+        ".gitignore"
+      ],
+      "status": "VALID",
+      "result": {
+        "version": 2,
+        "license": "CC BY-NC-SA 4.0",
+        "attribution": "Olist e colaboradores",
+        "source": "https://www.kaggle.com/olistbr/brazilian-ecommerce/home/",
+        "files": 9,
+        "manifest_sha256": "68fc531b77e305945b59db60402d01b965d1bc7c8ce6f16834779af1adb1f145",
+        "git": "Raw e manifesto ignorados; nenhum arquivo Raw rastreado.",
+        "verification": "SHA-256 entre originais e Raw; repetição offline bem-sucedida."
+      }
+    },
+    {
+      "evidence_id": "EV-3-ACQUISITION-INTEGRATION",
+      "artifact_ref": "uv.lock",
+      "input_fingerprint": "deed3dc24fcf3196d39fdd68ef60a64d48749a57de025c186d222bab031e45e5",
+      "command": "uv lock --check --offline; make download-data (UV_OFFLINE=1); pytest -q; ruff check .; ruff format --check .; pip-audit 2.10.1 --no-deps --disable-pip",
+      "environment": "Ubuntu local, Python 3.12.16, uv",
+      "timestamp": "2026-12-01T19:28:17.043056+00:00",
+      "dependencies": [
+        "uv.lock",
+        "pyproject.toml",
+        "Makefile",
+        "src/ingestion/acquire_olist.py",
+        "tests/test_acquire_olist.py"
+      ],
+      "status": "STALE",
+      "result": {
+        "lock": "119 pacotes resolvidos; somente três adições",
+        "added": [
+          "kagglehub==1.0.3",
+          "kagglesdk==0.1.38",
+          "tqdm==4.70.1"
+        ],
+        "audit": "Nenhuma vulnerabilidade conhecida nos três pacotes adicionados.",
+        "pytest": "7 passed",
+        "ruff": "lint e formatação aprovados",
+        "reuse": "Raw v2 reutilizado offline pelo target.",
+        "invalidation": "Makefile recebeu o target etl. A prévia make -n download-data confirmou que o comando anterior permanece idêntico. O lock, os pacotes auditados e o script de aquisição mantêm os mesmos conteúdos. Download e auditoria foram reaproveitados no escopo inalterado."
+      }
+    },
+    {
+      "evidence_id": "EV-3-RAW-PROFILE",
+      "artifact_ref": "data/processed/olist-raw-profile.json",
+      "input_fingerprint": "1b656802e0d118ac988e487e447fa5051065285666f59e8fbcc41272858f26d7",
+      "command": "python -m src.ingestion.profile_olist",
+      "environment": "Ubuntu local, Python 3.12.16, uv",
+      "timestamp": "2026-12-01T19:28:17.043056+00:00",
+      "dependencies": [
+        "data/processed/olist-raw-profile.json",
+        "data/raw/acquisition-manifest.json",
+        "src/ingestion/acquire_olist.py",
+        "src/ingestion/profile_olist.py"
+      ],
+      "status": "VALID",
+      "result": {
+        "csvs": 9,
+        "sha256": "47377a52af66345c7287640a3230483b3b12346ce852ad299f637ac4f7fa4f4e",
+        "null_definition": "Campos CSV vazios",
+        "verification": "Hashes do Raw verificados antes e depois da leitura."
+      }
+    },
+    {
+      "evidence_id": "EV-3-ETL-REAL",
+      "artifact_ref": "data/processed/etl-manifest.json",
+      "dependencies": [
+        "data/raw/acquisition-manifest.json",
+        "data/processed/olist-raw-profile.json",
+        "data/processed/etl-manifest.json",
+        "data/processed/etl/674bd9c0e2934f90ab71ef7d15064e31/quality.json",
+        "Makefile",
+        "uv.lock",
+        "src/olist_etl.py",
+        "src/ingestion/olist_csv.py",
+        "src/validation/olist_schema.py",
+        "src/validation/olist_quality.py",
+        "src/transformation/olist_parquet.py",
+        "src/analytics/olist_tables.py",
+        "data/processed/etl/674bd9c0e2934f90ab71ef7d15064e31/customers.parquet",
+        "data/processed/etl/674bd9c0e2934f90ab71ef7d15064e31/geolocation.parquet",
+        "data/processed/etl/674bd9c0e2934f90ab71ef7d15064e31/order_items.parquet",
+        "data/processed/etl/674bd9c0e2934f90ab71ef7d15064e31/order_payments.parquet",
+        "data/processed/etl/674bd9c0e2934f90ab71ef7d15064e31/order_reviews.parquet",
+        "data/processed/etl/674bd9c0e2934f90ab71ef7d15064e31/orders.parquet",
+        "data/processed/etl/674bd9c0e2934f90ab71ef7d15064e31/products.parquet",
+        "data/processed/etl/674bd9c0e2934f90ab71ef7d15064e31/sellers.parquet",
+        "data/processed/etl/674bd9c0e2934f90ab71ef7d15064e31/category_translation.parquet",
+        "data/analytics/etl/674bd9c0e2934f90ab71ef7d15064e31/orders_analytics.parquet",
+        "data/analytics/etl/674bd9c0e2934f90ab71ef7d15064e31/order_items_analytics.parquet"
+      ],
+      "input_fingerprint": "978a792127e6246656a12901b603b1d30d24463e2f640988a9cbbbee82b83ffd",
+      "command": "UV_OFFLINE=1 make etl (duas execuções); sha256sum -c do manifesto; verificação PyArrow de contagens, SHA-256, cardinalidade, reconciliação e colunas VIZ",
+      "environment": "Ubuntu local, Python 3.12.16, uv lock vigente",
+      "timestamp": "2026-12-01T19:43:37.439810+00:00",
+      "status": "VALID",
+      "result": {
+        "generation": "674bd9c0e2934f90ab71ef7d15064e31",
+        "manifest_sha256": "801d5ea74826d014e75bec9c7a2d349cc7ce9548ed86367e00cde4671bf67487",
+        "raw_verified_before_and_after": true,
+        "processed": {
+          "customers": 99441,
+          "geolocation": 1000163,
+          "order_items": 112650,
+          "order_payments": 103886,
+          "order_reviews": 99224,
+          "orders": 99441,
+          "products": 32951,
+          "sellers": 3095,
+          "category_translation": 71
+        },
+        "analytics": {
+          "orders_analytics": 99441,
+          "order_items_analytics": 112650
+        },
+        "parquet_round_trips": 11,
+        "join_validations": 5,
+        "rows_rejected": 0,
+        "quality_alerts": 37,
+        "eligibility": {
+          "logistics_eligible": 96470,
+          "review_eligible": 98673,
+          "amount_eligible": 112650
+        },
+        "monetary_reconciliation": {
+          "name": "items_monetary_reconciliation",
+          "rows_before": 112650,
+          "rows_after": 112650,
+          "price": {
+            "before": "13591643.70",
+            "after": "13591643.70"
+          },
+          "freight_value": {
+            "before": "2251909.54",
+            "after": "2251909.54"
+          }
+        },
+        "idempotency": "Mesmo identificador de geração e manifesto. Comparação lógica tipada dos onze Parquets.",
+        "acad": "VIZ-001 a VIZ-006, presença de campos e flags, grãos e invariantes conferidos."
+      }
+    },
+    {
+      "evidence_id": "EV-3-ETL-TESTS",
+      "artifact_ref": "tests/test_olist_etl.py",
+      "dependencies": [
+        "tests/test_olist_etl.py",
+        "tests/test_acquire_olist.py",
+        "pyproject.toml",
+        "uv.lock",
+        "src/olist_etl.py",
+        "src/ingestion/olist_csv.py",
+        "src/validation/olist_schema.py",
+        "src/validation/olist_quality.py",
+        "src/transformation/olist_parquet.py",
+        "src/analytics/olist_tables.py"
+      ],
+      "input_fingerprint": "62a143ade55b1321c9f345b27fabc6c8043bf4e9025376c0097e0b745a1e0564",
+      "command": "make test; pytest -q tests/test_olist_etl.py na revisão final; make lint; ruff format --check .",
+      "environment": "Ubuntu local, Python 3.12.16, uv lock vigente",
+      "timestamp": "2026-12-01T19:43:37.439810+00:00",
+      "status": "VALID",
+      "result": {
+        "pytest_total": 18,
+        "relevant_final": 11,
+        "lint": "PASS",
+        "format": "PASS",
+        "scope": "Fixtures sintéticas. A integração com dados oficiais consta em EV-3-ETL-REAL."
+      }
+    },
+    {
+      "evidence_id": "EV-3-TRANSITION-REVALIDATION",
+      "artifact_ref": "docs/governance/test_gate_state.py",
+      "dependencies": [
+        "docs/governance/test_gate_state.py",
+        "docs/governance/validate.py"
+      ],
+      "input_fingerprint": "8879a56ba9793b67a45eac942700708c19551ea13b1d71a5dfee1202e31cc2cb",
+      "command": "python3 -B docs/governance/test_gate_state.py; python3 -B docs/governance/validate.py --layout-only",
+      "environment": "Ubuntu local, ORCH, verificação direcionada",
+      "timestamp": "2026-12-01T20:18:50.391021+00:00",
+      "status": "VALID",
+      "result": {
+        "historical_fingerprint": "0651766d9a7c3fa6dee46ed0c590bf9c8a5a9fc6ccc4d5658ae549eb38636da2",
+        "previous_evidence": "EV-2-3-TRANSITION-REMEDIATION",
+        "reconstruction": "Reversão em memória restrita a check_layout reproduziu o fingerprint histórico.",
+        "result": "REG-001 a REG-018, T01, T34 e verificações de referências passaram. Aprovações históricas preservadas."
+      }
+    },
+    {
+      "evidence_id": "EV-3-ACQUISITION-RECONCILIATION",
+      "artifact_ref": "Makefile",
+      "dependencies": [
+        "uv.lock",
+        "pyproject.toml",
+        "Makefile",
+        "src/ingestion/acquire_olist.py",
+        "tests/test_acquire_olist.py"
+      ],
+      "input_fingerprint": "25f9b2c24d52c7e0652bfb14e4196c949cc922112757b7a6fa408af1784a8299",
+      "command": "git diff -- Makefile; make -n download-data; reconstrução do fingerprint anterior em memória",
+      "environment": "Ubuntu local, ORCH, verificação direcionada",
+      "timestamp": "2026-12-01T20:18:50.391021+00:00",
+      "status": "VALID",
+      "result": {
+        "historical_fingerprint": "deed3dc24fcf3196d39fdd68ef60a64d48749a57de025c186d222bab031e45e5",
+        "previous_evidence": "EV-3-ACQUISITION-INTEGRATION",
+        "result": "Remoção em memória somente das adições de etl reproduziu o fingerprint histórico. Receita download-data idêntica. Download e auditoria reaproveitados no escopo histórico."
+      }
+    },
+    {
+      "evidence_id": "EV-3-TRACEABILITY-REVIEW",
+      "artifact_ref": "docs/project/olist-pipeline.md",
+      "dependencies": [
+        "docs/project/olist-pipeline.md"
+      ],
+      "input_fingerprint": "dc2587018b086203e89f1130afe9630a1061f129b0e7b357c133349803bfecb2",
+      "command": "Conferência documental da autorização humana, da sequência DE-001 a DE-015 e dos vínculos e fingerprints das evidências.",
+      "environment": "Workspace local, ORCH, verificação documental",
+      "timestamp": "2026-12-02T16:40:28.306790+00:00",
+      "status": "VALID",
+      "result": {
+        "rows": 15,
+        "formalization": "Títulos de DE-001 a DE-004 reconstruídos a partir do escopo original do lote A e formalizados por autorização humana.",
+        "evidence_refs": [
+          "EV-3-ACQUISITION-RECONCILIATION",
+          "EV-3-ETL-REAL",
+          "EV-3-ETL-TESTS",
+          "EV-3-RAW-PROFILE",
+          "EV-3-TRANSITION-REVALIDATION",
+          "EV-PRE-3-OLIST-V2"
+        ],
+        "qa_status": "Parecer independente pendente.",
+        "documentary_revalidation": {
+          "timestamp": "2026-12-02T16:59:42.173245+00:00",
+          "previous_fingerprint": "48f6cb03bf35252d0ee6c9b5e8a52f11e49c9f5f936c327f64d843fbb3feaf4d",
+          "scope": "As quinze linhas DE e seus vínculos foram comparados e permanecem idênticos. Atualizado o texto de situação do parecer."
+        }
+      }
+    },
+    {
+      "evidence_id": "EV-3-QA-CONTRACT",
+      "artifact_ref": "docs/governance/contracts/gate-3-qa-review.yaml",
+      "dependencies": [
+        "docs/governance/contracts/gate-3-qa-review.yaml",
+        "docs/governance/runtime/handoffs/T-3.yaml",
+        "docs/project/backlog.md"
+      ],
+      "input_fingerprint": "18b443e3296a5502388025985a690e415a0057af33f37948df58a302448c49d6",
+      "command": "Verificação documental com Python da sequência QA-01 a QA-15, unicidade, origem, referências, fingerprints e vínculo com o handoff T-3.",
+      "environment": "Workspace local, verificação documental",
+      "timestamp": "2026-12-02T16:54:12.112688+00:00",
+      "status": "VALID",
+      "result": {
+        "source": "Prompt 06.2",
+        "criteria": 15,
+        "evidence_refs_checked": 8,
+        "current_fingerprints_matched": 7,
+        "historical_stale_ref": "EV-3-ACQUISITION-INTEGRATION",
+        "qa_status": "Parecer independente pendente.",
+        "documentary_revalidation": {
+          "timestamp": "2026-12-02T16:59:42.173245+00:00",
+          "previous_fingerprint": "6d992db0510977cf23b76d0247c4e8bbebf5b81154e52e547aea6fc5febd12fc",
+          "scope": "IDs, critérios e vínculos preservados. Atualizadas a situação da revisão e as referências de encerramento."
+        }
+      }
+    },
+    {
+      "evidence_id": "EV-3-QA-PARECER-FINAL-REPORTADO",
+      "artifact_ref": "docs/project/decisions.md#d-007--aceite-humano-final-do-gate-3",
+      "dependencies": [
+        "docs/project/decisions.md",
+        "docs/governance/contracts/gate-3-qa-review.yaml"
+      ],
+      "input_fingerprint": "e3a3740fbcad3f2e10b8406b86479ac1a8797abfc2622e6c69a0e2f0a6d904c8",
+      "command": "Registro do parecer independente transferido pelo operador.",
+      "environment": "Workspace local, registro documental por ORCH",
+      "timestamp": "2026-12-02T16:59:42.173245+00:00",
+      "status": "VALID",
+      "result": {
+        "source": "Parecer independente transferido pelo operador na mensagem GATE 3 — FINAL HUMAN APPROVAL AND BASELINE.",
+        "reported_status": "READY_WITH_REMARKS",
+        "reported_independence": "Sessão distinta da implementação, sandbox read-only, approval policy never e nenhum caminho gravável encontrado.",
+        "reported_counts": {
+          "PASS": 13,
+          "PASS_WITH_REMARKS": 2,
+          "FAIL": 0,
+          "BLOCKED": 0
+        },
+        "reported_valid_fingerprints": 8,
+        "fingerprints_verified_locally_before_closure": {
+          "EV-PRE-3-OLIST-V2": "79aad27a3f5a8da46549cd49586189e484d29990c85f1cc18a4cefb6482a105d",
+          "EV-3-RAW-PROFILE": "1b656802e0d118ac988e487e447fa5051065285666f59e8fbcc41272858f26d7",
+          "EV-3-ETL-REAL": "978a792127e6246656a12901b603b1d30d24463e2f640988a9cbbbee82b83ffd",
+          "EV-3-ETL-TESTS": "62a143ade55b1321c9f345b27fabc6c8043bf4e9025376c0097e0b745a1e0564",
+          "EV-3-TRANSITION-REVALIDATION": "8879a56ba9793b67a45eac942700708c19551ea13b1d71a5dfee1202e31cc2cb",
+          "EV-3-ACQUISITION-RECONCILIATION": "25f9b2c24d52c7e0652bfb14e4196c949cc922112757b7a6fa408af1784a8299",
+          "EV-3-TRACEABILITY-REVIEW": "48f6cb03bf35252d0ee6c9b5e8a52f11e49c9f5f936c327f64d843fbb3feaf4d",
+          "EV-3-QA-CONTRACT": "6d992db0510977cf23b76d0247c4e8bbebf5b81154e52e547aea6fc5febd12fc"
+        },
+        "reported_findings_closed": true,
+        "criteria": {
+          "QA-01": {
+            "status": "PASS",
+            "evidence_refs": [
+              "EV-PRE-3-OLIST-V2",
+              "EV-3-ACQUISITION-RECONCILIATION"
+            ]
+          },
+          "QA-02": {
+            "status": "PASS",
+            "evidence_refs": [
+              "EV-PRE-3-OLIST-V2",
+              "EV-3-ETL-REAL"
+            ]
+          },
+          "QA-03": {
+            "status": "PASS",
+            "evidence_refs": [
+              "EV-3-RAW-PROFILE",
+              "EV-3-ETL-REAL",
+              "EV-3-ETL-TESTS"
+            ]
+          },
+          "QA-04": {
+            "status": "PASS",
+            "evidence_refs": [
+              "EV-3-RAW-PROFILE",
+              "EV-3-ETL-REAL"
+            ]
+          },
+          "QA-05": {
+            "status": "PASS",
+            "evidence_refs": [
+              "EV-3-ETL-REAL",
+              "EV-3-ETL-TESTS"
+            ]
+          },
+          "QA-06": {
+            "status": "PASS",
+            "evidence_refs": [
+              "EV-3-ETL-REAL",
+              "EV-3-ETL-TESTS"
+            ]
+          },
+          "QA-07": {
+            "status": "PASS",
+            "evidence_refs": [
+              "EV-3-ETL-REAL"
+            ]
+          },
+          "QA-08": {
+            "status": "PASS",
+            "evidence_refs": [
+              "EV-3-ETL-REAL"
+            ]
+          },
+          "QA-09": {
+            "status": "PASS_WITH_REMARKS",
+            "evidence_refs": [
+              "EV-3-ETL-REAL",
+              "EV-3-ETL-TESTS"
+            ]
+          },
+          "QA-10": {
+            "status": "PASS",
+            "evidence_refs": [
+              "EV-3-ETL-REAL"
+            ]
+          },
+          "QA-11": {
+            "status": "PASS",
+            "evidence_refs": [
+              "EV-3-ETL-TESTS"
+            ]
+          },
+          "QA-12": {
+            "status": "PASS",
+            "evidence_refs": [
+              "EV-3-ETL-REAL",
+              "EV-3-TRACEABILITY-REVIEW"
+            ]
+          },
+          "QA-13": {
+            "status": "PASS",
+            "evidence_refs": [
+              "EV-3-QA-CONTRACT",
+              "EV-3-TRANSITION-REVALIDATION",
+              "EV-3-ACQUISITION-RECONCILIATION"
+            ]
+          },
+          "QA-14": {
+            "status": "PASS_WITH_REMARKS",
+            "evidence_refs": [
+              "EV-3-ACQUISITION-RECONCILIATION",
+              "EV-3-ETL-REAL"
+            ]
+          },
+          "QA-15": {
+            "status": "PASS",
+            "evidence_refs": [
+              "EV-3-ETL-REAL",
+              "EV-3-TRACEABILITY-REVIEW"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "evidence_id": "EV-3-ACEITE-HUMANO-FINAL",
+      "artifact_ref": "docs/project/decisions.md#d-007--aceite-humano-final-do-gate-3",
+      "dependencies": [
+        "docs/project/decisions.md",
+        "docs/governance/runtime/state.yaml",
+        "docs/project/backlog.md",
+        "docs/governance/runtime/handoffs/T-3.yaml",
+        "docs/governance/runtime/handoffs/T-3-to-DA.yaml"
+      ],
+      "input_fingerprint": "c0ccedd6e0347a3420e0a36a7c1425ecf67c77fcaeff9312dbb1a69a2021fd64",
+      "command": "Conferência documental dos critérios, fingerprints e insumos para DA, seguida de registro do aceite autorizado.",
+      "environment": "Workspace local, registro documental por ORCH",
+      "timestamp": "2026-12-02T16:59:42.173245+00:00",
+      "status": "VALID",
+      "result": {
+        "source": "Autorização humana na mensagem GATE 3 — FINAL HUMAN APPROVAL AND BASELINE.",
+        "approved_by": "HUMAN",
+        "status": "APPROVED_WITH_REMARKS",
+        "basis_ref": "EV-3-QA-PARECER-FINAL-REPORTADO",
+        "accepted_remarks_ref": "docs/project/decisions.md#d-007--aceite-humano-final-do-gate-3",
+        "activation_gate_4_authorized": false
       }
     }
   ]

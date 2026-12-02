@@ -10,12 +10,12 @@
     },
     {
       "path": "docs/project/decisions.md",
-      "fingerprint": "fba0c04d2c2520c1953bea6081bac8e0b43b075baa228135e3ba79ce44f5ee58",
+      "fingerprint": "47bb248dab4dd4a764db22aadc73ae98c528825bb1667832ef623a37e723305a",
       "summary_ref": "docs/project/decisions.md",
       "dependencies": [
         "docs/project/requirements.md"
       ],
-      "reviewed_at": "2026-11-30T18:51:52.835807+00:00",
+      "reviewed_at": "2026-12-02T16:59:42.173245+00:00",
       "status": "VALID"
     },
     {
@@ -213,10 +213,11 @@
       "path": "docs/project/backlog.md",
       "summary_ref": "docs/project/backlog.md",
       "dependencies": [
-        "docs/project/decisions.md"
+        "docs/project/decisions.md",
+        "docs/governance/contracts/gate-3-qa-review.yaml"
       ],
-      "fingerprint": "1ae4ac406d4962e5cbef1d7e05a5784ab98417da2580a1f102b0e8f702992391",
-      "reviewed_at": "2026-11-30T18:51:52.835807+00:00",
+      "fingerprint": "83a0c032c8f04fa5703e7635db1c18aadcac8d77e896680b3adac4b51e2b673b",
+      "reviewed_at": "2026-12-02T16:59:42.173245+00:00",
       "status": "VALID"
     },
     {
@@ -228,7 +229,19 @@
         "docs/architecture/overview.md",
         "docs/engineering-standards/ENG-catalog.yaml"
       ],
-      "reviewed_at": "2026-11-30T18:43:32.081726+00:00",
+      "reviewed_at": "2026-12-02T16:53:41.564494+00:00",
+      "status": "VALID"
+    },
+    {
+      "path": "docs/governance/contracts/gate-3-qa-review.yaml",
+      "fingerprint": "f85f7a8a84f98be47c17908a247a18599052c8010e385122124cb38cc617e873",
+      "summary_ref": "docs/governance/contracts/gate-3-qa-review.yaml",
+      "dependencies": [
+        "docs/architecture/metric-contract.yaml",
+        "docs/governance/definitions/QA.yaml",
+        "docs/project/decisions.md"
+      ],
+      "reviewed_at": "2026-12-02T16:59:42.173245+00:00",
       "status": "VALID"
     }
   ]
